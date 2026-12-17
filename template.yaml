@@ -1,0 +1,19 @@
+Transform: AWS::Serverless-2016-10-31
+Resources:
+  Planner:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ./
+      Runtime: python3.12
+      Handler: gateway.handler
+      Events:
+        Home:
+          Type: Api
+          Properties:
+            Path: /
+            Method: get
+        Plan:
+          Type: Api
+          Properties:
+            Path: /plan
+            Method: post

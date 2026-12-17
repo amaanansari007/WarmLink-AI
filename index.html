@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WarmLink AI | Blanket planner</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1000px;padding:0 5% 50px;background:#f7f5ef;color:#173f36;font:16px/1.5 system-ui}header,section,.line,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{padding:24px 0;font-size:21px;font-weight:800}small,label{font:600 13px system-ui;color:#536861}header small{border:1px solid #cccfc3;border-radius:30px;padding:7px 12px}section{background:#153e35;color:white;padding:30px;border-radius:20px}h1{font:normal clamp(30px,4vw,44px) Georgia;margin:5px 0}section small{color:#fbb687;letter-spacing:2px}input,button{font:inherit;border:1px solid #ced6cf;border-radius:9px;padding:9px;width:100%;margin-top:6px;color:inherit;background:white}section input{color:#153e35;font-size:24px;width:145px;display:block}section label{color:white}button{cursor:pointer;width:auto;font-weight:650;padding:12px 20px;background:#ffaf77;border:none}button:hover{filter:brightness(.94)}button:disabled{opacity:.5}article{background:white;padding:20px;border-radius:16px;margin:12px 0;border:1px solid #e3e4da}.line{display:grid;grid-template-columns:2fr 1fr 1fr 1.3fr}output{text-align:right;font-weight:700}progress{width:100%;height:12px;accent-color:#207961;margin-top:14px}p{color:#52665d}#summary{font-weight:bold;color:#173f36}h2{font-size:20px}footer button:first-child{background:transparent;border:1px solid #b7c7bc}aside{border-left:3px solid #df8148;padding-left:16px;margin-top:28px;font-size:15px}
+@media(max-width:650px){.line{grid-template-columns:1fr 1fr}section{padding:20px}article{padding:14px}footer button{flex:1;padding:11px}header{font-size:18px}}
+</style>
+<header>◈ WarmLink AI <small>Kanpur · Sample data</small></header>
+<form id="planner">
+<section><div><small>WINTER RELIEF &nbsp; / &nbsp; 01</small><h1>Plan tonight’s deliveries</h1>Compare three shelter requests.</div><label>Blankets available<input id="stock" type="number" required min="0" max="10000" value="100"></label></section>
+<h2>Where should the blankets go?</h2>
+<div id="rows"></div>
+<footer><button type="reset">Reset example</button><button>Calculate allocation →</button></footer>
+<p id="summary" role="status"></p>
+<button id="approve" type="button" disabled>Confirm demo plan</button>
+</form>
+<aside><b>Why this split?</b><p>First bring each shelter toward 25% of its request, rounding up. Prioritize the lowest share covered, then the colder site. Once all three reach that target, send remaining blankets to the coldest unmet request first. Equal ties follow screen order.</p><small>Experimental rule for simulation. Temperatures are entered by hand. Confirmation stays on this screen only.</small></aside>
+<script>
+const form=document.querySelector('form'), list=document.querySelector('#rows'), statusLine=document.querySelector('#summary'), approve=document.querySelector('#approve');
+for(const [name,need,temp] of [['A',80,3],['B',50,6],['C',30,8]]){
+ list.insertAdjacentHTML('beforeend','<article><div class="line"><strong>Shelter '+name+'</strong><label>Requested<input type="number" required min="1" max="10000" value="'+need+'"></label><label>Low °C<input type="number" required min="-50" max="50" value="'+temp+'"></label><output>—</output></div><progress aria-label="Shelter '+name+' coverage" value="0"></progress></article>')
+}
+const cards=[...document.querySelectorAll('article')];
+let version=0;
+function clearPlan(){
+ version++; approve.disabled=true;approve.textContent='Confirm demo plan';statusLine.textContent='Calculate to update your plan.';
+ cards.forEach(c=>{c.querySelector('output').textContent='—';c.querySelector('progress').value=0})
+}
+form.oninput=clearPlan;form.onreset=clearPlan;
+form.onsubmit=async e=>{
+ e.preventDefault();clearPlan();const id=version;
+ const stock=document.querySelector('#stock').valueAsNumber;
+ const requests=cards.map(c=>{const [need,temp]=c.querySelectorAll('input');return {need:need.valueAsNumber,temp:temp.valueAsNumber}});
+ try{
+ const response=await fetch('/plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({stock,requests})});
+ if(!response.ok) throw Error('Check your inputs and server.');
+ const {allocation}=await response.json();if(id!==version)return;
+ let total=0,demand=0;
+ cards.forEach((c,i)=>{const n=allocation[i],need=requests[i].need;total+=n;demand+=need;c.querySelector('output').textContent=n+' / '+need;c.querySelector('progress').value=n/need});
+ statusLine.textContent=total+' allocated · '+(demand-total)+' still needed · '+(stock-total)+' in reserve';
+ approve.disabled=!total;
+ }catch(err){if(id===version)statusLine.textContent=err.message}
+};
+approve.onclick=()=>{approve.disabled=true;approve.textContent='Demo plan confirmed ✓'};
+form.requestSubmit();
+</script></html>
