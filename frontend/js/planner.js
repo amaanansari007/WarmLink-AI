@@ -343,11 +343,31 @@ document.querySelectorAll('[data-sort]').forEach(b=>b.onclick=()=>{
 });
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>page(b.dataset.go));
 const tabs=['home','workspace','comparison','manifest','gifts','lab','dispatch','analytics','directory'];
+function toggleMenu(open){
+ $('menuButton').setAttribute('aria-expanded',String(open));
+ $('menuButton').lastChild.nodeValue=open?'Close':'Menu';
+}
+$('menuButton').onclick=()=>toggleMenu($('menuButton').getAttribute('aria-expanded')!=='true');
+window.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&$('menuButton').getAttribute('aria-expanded')==='true'&&!document.querySelector('dialog[open]')){
+  toggleMenu(false);$('menuButton').focus();
+ }
+});
+function setTotals(open){
+ $('summaryToggle').setAttribute('aria-expanded',String(open));
+ $('summaryToggle').textContent=open?'Hide totals':'Show totals';
+ $('metrics').classList.toggle('folded',!open);
+}
+$('summaryToggle').onclick=()=>setTotals($('summaryToggle').getAttribute('aria-expanded')!=='true');
 function page(id,save=true){
  if(!tabs.includes(id))id='home';
  if($('guide').open)$('guide').close();
  $('readout').hidden=true;$('impact').hidden=true;
  view=id;
+ toggleMenu(false);
+ $('sectionLabel').textContent=({home:'Overview',workspace:'Planner',directory:'Shelters',gifts:'Donations',lab:'What if?',comparison:'Compare',dispatch:'Deliveries',analytics:'Impact',manifest:'Plan sheet'})[id];
+ $('summaryToggle').hidden=id==='lab'||id==='home';
+ setTotals(id==='home');
  for(const name of tabs)$(name).hidden=name!==id;
  $('network').hidden=id!=='home';$('metrics').hidden=id==='lab';
  if(id==='directory')directory();
@@ -356,7 +376,7 @@ function page(id,save=true){
  if(id==='lab'&&trialBase===null)loadScenario();
  document.querySelectorAll('[data-page]').forEach(b=>{
   b.classList.toggle('selected',b.dataset.page===id);
-  if(b.dataset.page===id&&b.parentNode.scrollWidth>b.parentNode.clientWidth)b.parentNode.scrollLeft=b.offsetLeft-b.parentNode.offsetLeft-15;
+
   b.setAttribute('aria-pressed',String(b.dataset.page===id));
  });
  if(save&&location.hash!=='#'+id)history.pushState(null,'','#'+id);
