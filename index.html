@@ -820,6 +820,15 @@ header{flex-wrap:wrap}
  #menuButton svg{width:16px}
  header #preferences{grid-template-columns:1fr}
 }
+.weatherStrip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:var(--tintBg);border-radius:16px;margin:20px 0;padding:16px}
+.weatherStrip strong,#forecastBox a,.wxTag{color:var(--blue)}
+#forecastBox{width:min(92vw,560px);max-height:90dvh;overflow:auto}
+#forecastBox p,#forecastBox h2,#forecastBox label{display:block;margin:14px 0}
+#forecastStatus{background:var(--soft);padding:16px;border-radius:14px;margin:15px 0;overflow-wrap:anywhere}
+#forecastStatus strong{display:block;font-size:1.7rem;line-height:1.3;color:var(--mint)}
+#weatherTarget{width:100%;margin-top:6px}
+#weatherRefresh{margin-top:14px}
+.wxTag{grid-column:1/-1;font-size:.9rem;overflow-wrap:anywhere}
 </style></head>
 <body><div class="wrap">
 <header>
@@ -871,7 +880,7 @@ WarmLink<b>AI</b></div>
 <form id="planner" class="panel">
 <div class="line"><h2>Shelter requests</h2><button type="button" id="add" class="plain">+ Add shelter</button></div>
 <div class="line stockline"><label for="stock">Blankets in stock</label><div class="flex"><input type="number" required id="stock" min="0" max="10000" value="100"><button type="button" id="donate">+ Donation</button></div></div>
-<p class="muted">Enter the number of blankets each shelter needs and its expected low temperature. The plan updates as you type. Changing requests or stock replaces the current delivery board.</p><div id="entries"></div>
+<p class="muted">Enter the number of blankets each shelter needs and its expected low temperature. The plan updates as you type. Changing requests or stock replaces the current delivery board.</p><div class="weatherStrip"><div><strong>Kanpur overnight low</strong><p class="muted">Preview a city forecast for one shelter.</p></div><button id="forecastOpen" type="button">Check forecast ↗</button></div><div id="entries"></div>
 <div class="line actions"><button type="button" id="reset">Reset workspace</button><button class="hot">Update plan &nbsp; →</button></div>
 </form>
 <section id="result" class="panel">
@@ -881,7 +890,7 @@ WarmLink<b>AI</b></div>
 <div class="flex actions"><button data-go="manifest">View &amp; print</button><button data-go="lab">What if?</button><button data-go="comparison">Compare plans →</button></div><details><summary>How are blankets divided?</summary><p>First aim for 25% of each request, rounded up. Each blanket goes to the shelter with the lowest share covered, then the colder site in a tie. After reaching the target, fill the coldest outstanding request first. Remaining ties follow list order.</p><p>This experimental rule can leave some shelters empty when stock is very low.</p></details>
 </section></div>
 <section id="comparison" class="panel" hidden><h2>Which shelters get blankets?</h2><p class="muted">All three plans use the same stock. A shelter counts as reached if it gets at least one blanket. Each bar shows the share of that shelter’s request covered.</p><div id="compare"></div><button class="back">← Edit requests</button></section>
-<section id="manifest" class="panel" hidden><div class="line"><h2>Kanpur · Blanket plan</h2><button id="print" disabled>Print or save PDF</button></div><p id="planID"></p><label class="paper">Coordinator alias (optional)<input id="coordinator" maxlength="36" placeholder="Team A"></label><div class="toolsRow"><button id="planCSV" disabled>Export plan · CSV</button><button id="boardLink" data-go="dispatch" hidden>Assign volunteers →</button></div><p id="sheetState"></p><div id="sheet"></div><p class="muted">WarmLink targets 25% per shelter first, then prioritizes colder shelters. Planning exercise · Manually entered temperatures · No deliveries dispatched</p><div class="line actions"><button class="back">← Edit requests</button></div></section>
+<section id="manifest" class="panel" hidden><div class="line"><h2>Kanpur · Blanket plan</h2><button id="print" disabled>Print or save PDF</button></div><p id="planID"></p><label class="paper">Coordinator alias (optional)<input id="coordinator" maxlength="36" placeholder="Team A"></label><div class="toolsRow"><button id="planCSV" disabled>Export plan · CSV</button><button id="boardLink" data-go="dispatch" hidden>Assign volunteers →</button></div><p id="sheetState"></p><div id="sheet"></div><p class="muted">WarmLink targets 25% per shelter first, then prioritizes colder shelters. Planning exercise · Manual or forecast temperatures · No deliveries dispatched</p><div class="line actions"><button class="back">← Edit requests</button></div></section>
 <section id="lab" hidden class="panel chapter">
 <div class="line"><div><div class="tagline">Private scenario · No inventory changes</div><h2>What if supply changes?</h2></div><button id="restoreScenario">Copy current plan</button></div>
 <p class="muted">Try a colder night, another shelter or a larger donation. This sandbox uses the original WarmLink rule and resets on refresh.</p>
@@ -906,6 +915,19 @@ WarmLink<b>AI</b></div>
 <div id="stats"></div><div id="sources"></div><button data-go="gifts">Donation history →</button></section>
 <dialog id="why"><div class="line"><h2 id="whyName"></h2><button id="exitWhy">Close</button></div><div id="whyText"></div></dialog>
 <dialog id="slip"><div class="line"><h2>Donation receipt</h2><button id="exitSlip">Close</button></div><div id="slipInfo"></div><button id="downloadSlip">Download receipt</button></dialog>
+<dialog id="forecastBox" aria-labelledby="weatherTitle">
+<div class="line"><div class="tagline">Kanpur · Uttar Pradesh</div><button id="forecastClose" type="button">Close</button></div>
+<h2 id="weatherTitle">Overnight forecast</h2>
+<p>City estimate for the 6 pm today to 6 am tomorrow window (IST). Local conditions may differ.</p>
+<div id="forecastStatus" role="status" aria-live="polite"></div>
+<div id="forecastPreview" hidden>
+<label>Apply to one shelter<select id="weatherTarget"></select></label>
+<p id="weatherChange"></p>
+<button type="button" id="weatherUse" class="hot">Use forecast</button>
+</div>
+<button type="button" id="weatherRefresh">Refresh forecast</button>
+<p class="muted">Hourly weather from <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. WarmLink rounds the lowest hourly value to whole degrees.</p>
+</dialog>
 
 <footer class="line"><p>Simulation only · Drafts and donations stay in this browser. Volunteer progress lasts for this tab and plan.</p></footer>
 </div>
@@ -1048,7 +1070,9 @@ function addRow(need=20,temp=5){
  const card=document.createElement('div');
  card.className='entry';
  card.innerHTML='<label><span>Shelter name</span><input required maxlength="36"></label><label><span>Blankets</span><input type="number" min="1" max="10000" required></label><label><span>Low (°C)</span><input type="number" min="-50" max="50" required></label><button type="button" aria-label="Remove shelter" title="Remove shelter">×</button>';
+ card.append(el('small','','wxTag'));
  const fields=card.querySelectorAll('input');
+ fields[2].oninput=()=>tagForecast(card,'');
  fields[0].value='Shelter '+(serial<26?String.fromCharCode(65+serial):serial+1);
  serial++;
  fields[1].value=need;
@@ -1116,6 +1140,7 @@ function showPlan(rows,s,allocation){
  const given=sum(allocation),total=sum(rows.map(r=>r.need));
  const baseline=coldestFirst(rows,s);
  const sheet=$('sheet');
+ const nights=cards().map(c=>c.querySelectorAll('input')[2].dataset.night);
  sheet.innerHTML='<table><thead><tr><th>Shelter</th><th>Low temp.</th><th>Requested</th><th>Blankets to send</th></tr></thead><tbody></tbody></table>';
  rows.forEach((r,i)=>{
   const block=document.createElement('div');
@@ -1127,7 +1152,7 @@ function showPlan(rows,s,allocation){
   const why=action('Why this amount?',()=>explain(i));why.className='plain';block.append(why);
   $('chart').append(block);
   const tr=sheet.querySelector('tbody').insertRow();
-  [r.name,r.temp+' °C',r.need,allocation[i]].forEach((v,j)=>{
+  [r.name,r.temp+' °C'+(nights[i]?' · Open-Meteo, Kanpur '+nights[i]:''),r.need,allocation[i]].forEach((v,j)=>{
     const td=tr.insertCell();
     td.textContent=v;
     td.dataset.label=['Shelter','Low','Requested','Send'][j];
@@ -1661,6 +1686,77 @@ $('planCSV').onclick=()=>{
 };
 $('giftSearch').oninput=()=>renderGifts();
 
+// Kanpur city centre only. No shelter data leaves the browser for this lookup.
+const weatherURL='https://api.open-meteo.com/v1/forecast?latitude=26.4499&longitude=80.3319&hourly=temperature_2m&timezone=Asia%2FKolkata&forecast_days=2';
+const istDay=ms=>new Date(ms+19800000).toISOString().slice(0,10);
+function overnight(data,ms){
+ const day=istDay(ms),next=istDay(ms+86400000);
+ const times=data?.hourly?.time,values=data?.hourly?.temperature_2m;
+ if(data?.utc_offset_seconds!==19800||data?.hourly_units?.temperature_2m!=='°C'||!Array.isArray(times)||!Array.isArray(values))throw Error('Missing data');
+ const lows=[];
+ for(let h=18;h<=30;h++){
+  const key=(h<24?day:next)+'T'+String(h%24).padStart(2,'0')+':00';
+  const v=values[times.indexOf(key)];
+  if(!Number.isFinite(v)||v < -50||v > 50)throw Error('Incomplete night');
+  lows.push(v);
+ }
+ const low=Math.min(...lows);
+ return {day,next,ms,low,rounded:Math.round(low)};
+}
+let weatherFlight=null,forecast=null;
+function tagForecast(card,day){
+ const field=card.querySelectorAll('input')[2];
+ field.dataset.night=day;
+ card.querySelector('.wxTag').textContent=day?'Kanpur · Open-Meteo · night of '+day+' · Check date before reuse':'';
+}
+function previewWeather(){
+ if(!forecast)return;
+ const row=readRows()[Number($('weatherTarget').value)];
+ $('weatherChange').textContent=row.name+' · '+row.temp+' °C → '+forecast.rounded+' °C. Changing a low recalculates the plan and replaces delivery assignments.';
+ $('weatherUse').disabled=row.temp===forecast.rounded;
+ if($('weatherUse').disabled)$('weatherChange').textContent+=' Already matches.';
+}
+async function getWeather(){
+ weatherFlight?.abort();
+ const controller=new AbortController();weatherFlight=controller;forecast=null;
+ const timeout=setTimeout(()=>controller.abort(),10000);
+ const box=$('forecastStatus');
+ $('forecastPreview').hidden=true;
+ box.textContent='Looking up the overnight low…';
+ try{
+  const res=await fetch(weatherURL,{signal:controller.signal,referrerPolicy:'no-referrer',credentials:'omit',cache:'no-store'});
+  if(!res.ok)throw Error('Weather unavailable');
+  const data=await res.json();
+  if(weatherFlight!==controller)return;
+  const f=overnight(data,Date.now());forecast=f;
+  const time=new Date(f.ms).toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'});
+  box.replaceChildren(el('strong',f.low+' °C'),el('div',f.day+' 18:00 – '+f.next+' 06:00 IST'),el('div','Retrieved at '+time+' IST'));
+  $('forecastPreview').hidden=false;previewWeather();
+ }catch{
+  if(weatherFlight===controller)box.textContent='Forecast unavailable. Retry or close this window and enter a low manually. Your plan is unchanged.';
+ }finally{clearTimeout(timeout);if(weatherFlight===controller)weatherFlight=null}
+}
+$('forecastOpen').onclick=()=>{
+ if(!form.reportValidity())return;
+ const list=$('weatherTarget');list.replaceChildren();
+ readRows().forEach((r,i)=>{const opt=el('option',r.name+' · '+r.temp+' °C');opt.value=String(i);list.append(opt)});
+ list.value='0';$('forecastBox').showModal();return getWeather();
+};
+$('weatherRefresh').onclick=getWeather;
+$('weatherTarget').onchange=previewWeather;
+$('forecastClose').onclick=()=>$('forecastBox').close();
+$('forecastBox').onclose=()=>{weatherFlight?.abort();weatherFlight=null;forecast=null};
+$('weatherUse').onclick=()=>{
+ if(!forecast)return;
+ if(istDay(Date.now())!==forecast.day||Date.now()-forecast.ms>1800000){getWeather();return}
+ const i=Number($('weatherTarget').value),card=cards()[i];
+ if(!card||$('weatherUse').disabled)return;
+ if(batch&&!window.confirm('Applying this forecast replaces the confirmed delivery board. Continue?'))return;
+ card.querySelectorAll('input')[2].value=forecast.rounded;
+ tagForecast(card,forecast.day);
+ $('forecastBox').close();changed();
+};
+
 // A local demo draft. Only the existing /plan request is sent to the server.
 const key='warmLink.demo.v5';
 let savedRaw=null, pendingGift=null;
@@ -1675,7 +1771,7 @@ function storageNote(text,error=false){
  $('storageNote').className=error?'error':'muted';
 }
 function saveDraft(){
- const draft={stock:stock.valueAsNumber,rows:readRows(),log};
+ const draft={stock:stock.valueAsNumber,rows:readRows(),log,nights:cards().map(c=>c.querySelectorAll("input")[2].dataset.night||null)};
  if(!validDraft(draft)){storageNote('Complete the fields to save this draft.',true);return}
  try{
   if(localStorage.getItem(key)!==savedRaw){
@@ -1697,6 +1793,9 @@ function loadDraft(){
  entries.replaceChildren();serial=0;
  stock.value=d.stock;
  d.rows.forEach(r=>{addRow(r.need,r.temp).value=r.name});
+ if(Array.isArray(d.nights))cards().forEach((c,i)=>{
+  const day=d.nights[i];if(typeof day==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(day))tagForecast(c,day);
+ });
  log=d.log;checkNames();
  renderGifts();
  form.requestSubmit();

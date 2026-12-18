@@ -22,3 +22,16 @@
 <div id="stats"></div><div id="sources"></div><button data-go="gifts">Donation history →</button></section>
 <dialog id="why"><div class="line"><h2 id="whyName"></h2><button id="exitWhy">Close</button></div><div id="whyText"></div></dialog>
 <dialog id="slip"><div class="line"><h2>Donation receipt</h2><button id="exitSlip">Close</button></div><div id="slipInfo"></div><button id="downloadSlip">Download receipt</button></dialog>
+<dialog id="forecastBox" aria-labelledby="weatherTitle">
+<div class="line"><div class="tagline">Kanpur · Uttar Pradesh</div><button id="forecastClose" type="button">Close</button></div>
+<h2 id="weatherTitle">Overnight forecast</h2>
+<p>City estimate for the 6 pm today to 6 am tomorrow window (IST). Local conditions may differ.</p>
+<div id="forecastStatus" role="status" aria-live="polite"></div>
+<div id="forecastPreview" hidden>
+<label>Apply to one shelter<select id="weatherTarget"></select></label>
+<p id="weatherChange"></p>
+<button type="button" id="weatherUse" class="hot">Use forecast</button>
+</div>
+<button type="button" id="weatherRefresh">Refresh forecast</button>
+<p class="muted">Hourly weather from <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. WarmLink rounds the lowest hourly value to whole degrees.</p>
+</dialog>

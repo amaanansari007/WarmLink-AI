@@ -12,7 +12,7 @@ function storageNote(text,error=false){
  $('storageNote').className=error?'error':'muted';
 }
 function saveDraft(){
- const draft={stock:stock.valueAsNumber,rows:readRows(),log};
+ const draft={stock:stock.valueAsNumber,rows:readRows(),log,nights:cards().map(c=>c.querySelectorAll("input")[2].dataset.night||null)};
  if(!validDraft(draft)){storageNote('Complete the fields to save this draft.',true);return}
  try{
   if(localStorage.getItem(key)!==savedRaw){
@@ -34,6 +34,9 @@ function loadDraft(){
  entries.replaceChildren();serial=0;
  stock.value=d.stock;
  d.rows.forEach(r=>{addRow(r.need,r.temp).value=r.name});
+ if(Array.isArray(d.nights))cards().forEach((c,i)=>{
+  const day=d.nights[i];if(typeof day==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(day))tagForecast(c,day);
+ });
  log=d.log;checkNames();
  renderGifts();
  form.requestSubmit();

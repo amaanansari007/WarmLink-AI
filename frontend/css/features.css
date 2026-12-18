@@ -197,3 +197,12 @@ header{flex-wrap:wrap}
  #menuButton svg{width:16px}
  header #preferences{grid-template-columns:1fr}
 }
+.weatherStrip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:var(--tintBg);border-radius:16px;margin:20px 0;padding:16px}
+.weatherStrip strong,#forecastBox a,.wxTag{color:var(--blue)}
+#forecastBox{width:min(92vw,560px);max-height:90dvh;overflow:auto}
+#forecastBox p,#forecastBox h2,#forecastBox label{display:block;margin:14px 0}
+#forecastStatus{background:var(--soft);padding:16px;border-radius:14px;margin:15px 0;overflow-wrap:anywhere}
+#forecastStatus strong{display:block;font-size:1.7rem;line-height:1.3;color:var(--mint)}
+#weatherTarget{width:100%;margin-top:6px}
+#weatherRefresh{margin-top:14px}
+.wxTag{grid-column:1/-1;font-size:.9rem;overflow-wrap:anywhere}

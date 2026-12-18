@@ -66,7 +66,9 @@ function addRow(need=20,temp=5){
  const card=document.createElement('div');
  card.className='entry';
  card.innerHTML='<label><span>Shelter name</span><input required maxlength="36"></label><label><span>Blankets</span><input type="number" min="1" max="10000" required></label><label><span>Low (°C)</span><input type="number" min="-50" max="50" required></label><button type="button" aria-label="Remove shelter" title="Remove shelter">×</button>';
+ card.append(el('small','','wxTag'));
  const fields=card.querySelectorAll('input');
+ fields[2].oninput=()=>tagForecast(card,'');
  fields[0].value='Shelter '+(serial<26?String.fromCharCode(65+serial):serial+1);
  serial++;
  fields[1].value=need;
@@ -134,6 +136,7 @@ function showPlan(rows,s,allocation){
  const given=sum(allocation),total=sum(rows.map(r=>r.need));
  const baseline=coldestFirst(rows,s);
  const sheet=$('sheet');
+ const nights=cards().map(c=>c.querySelectorAll('input')[2].dataset.night);
  sheet.innerHTML='<table><thead><tr><th>Shelter</th><th>Low temp.</th><th>Requested</th><th>Blankets to send</th></tr></thead><tbody></tbody></table>';
  rows.forEach((r,i)=>{
   const block=document.createElement('div');
@@ -145,7 +148,7 @@ function showPlan(rows,s,allocation){
   const why=action('Why this amount?',()=>explain(i));why.className='plain';block.append(why);
   $('chart').append(block);
   const tr=sheet.querySelector('tbody').insertRow();
-  [r.name,r.temp+' °C',r.need,allocation[i]].forEach((v,j)=>{
+  [r.name,r.temp+' °C'+(nights[i]?' · Open-Meteo, Kanpur '+nights[i]:''),r.need,allocation[i]].forEach((v,j)=>{
     const td=tr.insertCell();
     td.textContent=v;
     td.dataset.label=['Shelter','Low','Requested','Send'][j];
