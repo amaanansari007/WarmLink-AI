@@ -1,5 +1,6 @@
 import unittest, json
 from lambda_function import plan
+from gateway import handler
 
 class TestPlan(unittest.TestCase):
     def setUp(self):
@@ -23,3 +24,64 @@ class TestPlan(unittest.TestCase):
         for bad in [-1,False,2.5,10001]:
             with self.assertRaises(ValueError):
                 plan(bad,self.rows)
+
+    
+    def test_zero_stock(self):
+        self.assertEqual(plan(0, self.rows), [0, 0, 0])
+
+    def test_invalid_shelter_requests(self):
+        invalid_requests = [
+            [],
+            [{}],
+            [{"need": 80}],
+            [{"temp": 3}],
+            [{"need": -5, "temp": 3}],
+            [{"need": 80, "temp": 3.5}],
+            [{"need": True, "temp": 3}],
+            ["invalid shelter"],
+        ]
+
+        for requests in invalid_requests:
+            with self.subTest(requests=requests):
+                with self.assertRaises(ValueError):
+                    plan(100, requests)
+
+    
+class TestGateway(unittest.TestCase):
+
+    def test_valid_post(self):
+        event = {
+            "httpMethod": "POST",
+            "body": json.dumps({
+                "stock": 100,
+                "requests": [
+                    {"need": 80, "temp": 3},
+                    {"need": 50, "temp": 6},
+                    {"need": 30, "temp": 8}
+                ]
+            })
+        }
+
+        response = handler(event, None)
+
+        self.assertEqual(response["statusCode"], 200)
+        self.assertEqual(
+            json.loads(response["body"])["allocation"],
+            [79, 13, 8]
+        )
+
+    def test_missing_body(self):
+        response = handler({"httpMethod": "POST"}, None)
+        self.assertEqual(response["statusCode"], 400)
+
+    def test_invalid_json(self):
+        response = handler(
+            {"httpMethod": "POST", "body": "not-json"}, None
+        )
+        self.assertEqual(response["statusCode"], 400)
+
+    def test_unsupported_method(self):
+        response = handler({"httpMethod": "DELETE"}, None)
+        self.assertEqual(response["statusCode"], 405)
+
+
