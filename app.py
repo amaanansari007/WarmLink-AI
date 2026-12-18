@@ -1,33 +1,56 @@
+
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from pathlib import Path
 import json
-from lambda_function import lambda_handler
+
+from gateway import handler
+
 
 class App(BaseHTTPRequestHandler):
-    def reply(self, body, mime, status=200):
-        self.send_response(status)
-        self.send_header("Content-Type", mime + "; charset=utf-8")
+
+    def reply(self, result):
+        body = result["body"].encode("utf-8")
+        self.send_response(result["statusCode"])
+
+        for key, value in result["headers"].items():
+            self.send_header(key, value)
+
+        self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
 
     def do_GET(self):
-        if self.path != "/":
-            return self.send_error(404)
-        self.reply(Path(__file__).with_name("index.html").read_bytes(), "text/html")
+        event = {
+            "httpMethod": "GET",
+            "path": self.path,
+            "body": None,
+        }
+        self.reply(handler(event, None))
 
     def do_POST(self):
-        if self.path != "/plan" or self.headers.get_content_type() != "application/json":
-            return self.send_error(400)
         try:
             size = int(self.headers.get("Content-Length", "0"))
+
             if not 0 < size <= 8192:
                 raise ValueError("Invalid request size.")
-            event = json.loads(self.rfile.read(size))
-            result = lambda_handler(event, None)
-            self.reply(json.dumps(result).encode(), "application/json")
-        except (KeyError, ValueError, TypeError) as error:
-            self.reply(str(error).encode(), "text/plain", 400)
+
+            raw_body = self.rfile.read(size).decode("utf-8")
+
+            event = {
+                "httpMethod": "POST",
+                "path": self.path,
+                "body": raw_body,
+            }
+
+            self.reply(handler(event, None))
+
+        except (ValueError, UnicodeDecodeError):
+            self.reply({
+                "statusCode": 400,
+                "headers": {"Content-Type": "application/json"},
+                "body": json.dumps({"error": "Invalid request"}),
+            })
+
 
 if __name__ == "__main__":
-    print("Open http://127.0.0.1:8000/  •  Ctrl+C to quit".replace("•","-"))
+    print("Open http://127.0.0.1:8000/ - Ctrl+C to quit")
     HTTPServer(("127.0.0.1", 8000), App).serve_forever()
