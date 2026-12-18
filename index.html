@@ -31,7 +31,7 @@ form.onsubmit=async e=>{
  const stock=document.querySelector('#stock').valueAsNumber;
  const requests=cards.map(c=>{const [need,temp]=c.querySelectorAll('input');return {need:need.valueAsNumber,temp:temp.valueAsNumber}});
  try{
- const response=await fetch('/plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({stock,requests})});
+ const response=await fetch('plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({stock,requests})});
  if(!response.ok) throw Error('Check your inputs and server.');
  const {allocation}=await response.json();if(id!==version)return;
  let total=0,demand=0;

@@ -3,9 +3,16 @@ Resources:
   Planner:
     Type: AWS::Serverless::Function
     Properties:
+      Timeout: 15
       CodeUri: ./
       Runtime: python3.12
       Handler: gateway.handler
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref WarmLinkTable
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref WarmLinkTable
       Events:
         Home:
           Type: Api
@@ -17,3 +24,38 @@ Resources:
           Properties:
             Path: /plan
             Method: post
+        SaveRequest:
+          Type: Api
+          Properties:
+            Path: /requests
+            Method: post
+        GetRequests:
+          Type: Api
+          Properties:
+            Path: /requests
+            Method: get
+        ConfirmAllocation:
+          Type: Api
+          Properties:
+            Path: /confirm
+            Method: post
+        AllocationHistory:
+          Type: Api
+          Properties:
+            Path: /history
+            Method: get
+  WarmLinkTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub "${AWS::StackName}-data"
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: pk
+          AttributeType: S
+        - AttributeName: sk
+          AttributeType: S
+      KeySchema:
+        - AttributeName: pk
+          KeyType: HASH
+        - AttributeName: sk
+          KeyType: RANGE
