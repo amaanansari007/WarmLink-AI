@@ -1,0 +1,24 @@
+<section id="lab" hidden class="panel chapter">
+<div class="line"><div><div class="tagline">Private scenario · No inventory changes</div><h2>What if supply changes?</h2></div><button id="restoreScenario">Copy current plan</button></div>
+<p class="muted">Try a colder night, another shelter or a larger donation. This sandbox uses the original WarmLink rule and resets on refresh.</p>
+<div class="labgrid"><div>
+<div class="supply"><div class="line"><label for="trialStock">Available blankets</label><input id="trialStock" type="number" min="0" max="10000" required></div>
+<input id="slide" aria-label="Adjust available blankets" type="range" min="0" max="300" step="1">
+<div class="flex"><button data-step="-10">−10</button><button data-step="10">+10</button><button data-step="50">+50</button><button id="meet">Meet demand</button></div></div>
+<form id="trialRows"></form><button id="trialAdd">+ Test another shelter</button></div>
+<div><div id="scenario"></div><details><summary>How do these methods work?</summary><p>Coldest first fills requests in temperature order. Proportional divides by demand and awards spare blankets to the largest fractional remainders. WarmLink works toward 25% for each shelter before filling colder requests. A shelter is reached with one or more blankets.</p></details></div></div>
+</section>
+<section id="directory" hidden class="panel chapter"><div class="line"><div><div class="tagline">Kanpur · Shelter directory</div><h2>Find a shelter</h2></div><button id="newPlace" class="hot">+ Request blankets</button></div>
+<div class="toolsRow"><label>Search<input id="find" type="search" placeholder="Shelter name"></label>
+<label>Coverage<select id="cover"><option value="">All shelters</option><option>Severe shortage</option><option>High shortage</option><option>Partly covered</option><option>Covered</option></select></label>
+<label>Forecast low<select id="climate"><option value="">All temperatures</option><option value="cold">5 °C or below</option><option value="warm">Above 5 °C</option></select></label>
+<div class="flex"><button id="gridMode">Grid</button><button id="listMode">List</button><button id="mapMode">Map</button></div></div>
+<p class="muted">Shortage bands use the planned share of requests, not medical risk. Severe is below 30%, high is below 60%, partial is below 100%.</p>
+<div id="places"></div></section>
+<section id="dispatch" hidden class="panel chapter"><div class="line"><h2>Delivery board</h2><button data-go="manifest">Print plan</button></div>
+<p class="muted">Practice a handoff on this device. No volunteers are contacted. A change to stock or requests starts a new plan.</p>
+<div id="jobs"></div><button data-go="workspace" class="hot">Review plan →</button></section>
+<section id="analytics" hidden class="panel chapter"><div class="line"><h2>Relief impact</h2><button data-go="lab">Test a scenario →</button></div>
+<div id="stats"></div><div id="sources"></div><button data-go="gifts">Donation history →</button></section>
+<dialog id="why"><div class="line"><h2 id="whyName"></h2><button id="exitWhy">Close</button></div><div id="whyText"></div></dialog>
+<dialog id="slip"><div class="line"><h2>Donation receipt</h2><button id="exitSlip">Close</button></div><div id="slipInfo"></div><button id="downloadSlip">Download receipt</button></dialog>

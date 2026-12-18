@@ -1,0 +1,615 @@
+
+/*Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+*/
+@font-face{font-family:DM;font-weight:400;src:url(data:font/ttf;base64,@@font1.ttf@@) format("truetype")}
+@font-face{font-family:DM;font-weight:700;src:url(data:font/ttf;base64,@@font2.ttf@@) format("truetype")}
+/*Copyright 2018 The Fraunces Project Authors (https://github.com/undercasetype/Fraunces)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+*/
+@font-face{font-family:Fraunces;font-weight:400;src:url(data:font/ttf;base64,@@font3.ttf@@) format("truetype")}
+
+*{box-sizing:border-box}
+:root{font-size:112.5%;--bg:#f7f6f2;--panel:#fff;--ink:#16273c;--muted:#526075;--line:#d9dfe4;--soft:#eff2f5;--red:#b93616;--orange:#fc6436;--blue:#2652a7;--mint:#106353;--shadow:#1529480a}
+:root.big{font-size:131.25%}
+:root.dark{color-scheme:dark;--bg:#0d192b;--panel:#15253a;--ink:#faf6eb;--line:#37465a;--muted:#b7c5d6;--soft:#23354e;--red:#ff9b78;--blue:#9ebeff;--mint:#8adbc8;--shadow:transparent}
+body{margin:0;background:var(--bg);font:1rem/1.45 DM,"Segoe UI",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+button,input{font:inherit;color:inherit;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.58rem .8rem}
+button{min-height:46px;font-weight:700;cursor:pointer;transition:background .18s,transform .18s}
+button:enabled:hover{transform:translateY(-1px);background:var(--soft)}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #4386f1;outline-offset:2px}
+button.hot{background:#ff693d;color:#1d1720;border-color:transparent}
+button.hot:hover:enabled{background:#ff885f}
+button.plain{border:0;background:transparent}
+[hidden]{display:none!important}
+.wrap{width:min(94%,1460px);margin:auto}
+.flex,header,.brand,nav,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.line,header{justify-content:space-between}
+header{padding:20px 0}
+.brand{font-size:1.53rem;letter-spacing:-.06em;font-weight:bold;gap:8px}
+.brand svg{width:43px}
+.brand b{font-size:.85rem;letter-spacing:0;color:var(--red);align-self:flex-start;margin-top:5px}
+header .flex{gap:8px}
+nav{gap:5px}
+nav button{color:var(--muted);border:0;background:transparent}
+nav .selected{color:var(--ink);background:var(--panel);box-shadow:0 2px 4px var(--shadow),0 0 0 1px var(--line)}
+#theme svg{width:23px;vertical-align:middle;stroke:currentColor;fill:none;stroke-width:1.8}
+.hero{position:relative;isolation:isolate;background:#142846;color:#fff9ed;border-radius:22px 22px 0 0;overflow:hidden}
+#scene{position:absolute;z-index:-1;right:0;bottom:0;height:100%;width:65%}
+.heroText{padding:clamp(27px,3.25vw,54px);width:54%}
+.eyebrow{font-size:.86rem;font-weight:700;color:#ffb08d;letter-spacing:.105em;text-transform:uppercase}
+h1,h2,h3,p{margin:0}
+h1{font:400 clamp(2.55rem,5.1vw,4.7rem)/1.09 Fraunces,Georgia,serif;letter-spacing:-.052em;margin:12px 0}
+.hero p{color:#e2ebf6;max-width:31em;font-size:1.08rem}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);padding:23px 0;background:var(--panel);border:1px solid var(--line);border-top:none;border-radius:0 0 22px 22px}
+.metric{padding:0 clamp(18px,3.1vw,55px);border-left:1px solid var(--line)}
+.metric:first-child{border-left:none}
+.muted,.metric,label,footer{font-size:.94rem;color:var(--muted)}
+.metric b{display:block;font-size:clamp(1.85rem,2.9vw,2.7rem);letter-spacing:-.05em;color:var(--ink);line-height:1.25;margin-top:3px}
+.metric:nth-child(3) b,.error{color:var(--red)}
+.metric:last-child b{color:var(--mint)}
+.workspace{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(360px,1fr);align-items:start;gap:22px;margin:24px 0}
+.panel,dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);box-shadow:0 4px 18px var(--shadow);border-radius:19px;padding:clamp(20px,2.1vw,34px);min-width:0}
+h2{font-size:1.45rem;line-height:1.2;letter-spacing:-.04em}
+h3{font-size:1.14rem;letter-spacing:-.025em}
+#donate,#add{color:var(--blue)}
+.stockline{margin:22px 0 12px;background:var(--soft);padding:13px 16px;border-radius:12px}
+.stockline label{color:var(--ink);font-weight:bold}
+#stock{width:7rem;font-weight:bold;text-align:center}
+.entry{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr) minmax(0,.9fr) 42px;gap:12px;padding:15px 0;border-bottom:1px solid var(--line);align-items:end}
+.entry label{min-width:0}
+.entry input,dialog input{display:block;width:100%;font-size:1rem;margin-top:6px;color:var(--ink);padding:.56rem}
+.entry button{font-size:1.45rem;line-height:1;padding:0;color:var(--muted);border:none}
+.entry button:enabled:hover{color:var(--red)}
+.entry:not(:first-child) label span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.actions{margin-top:22px}
+#result{border-top:5px solid var(--orange)}
+#status{font-size:.88rem;color:var(--mint);font-weight:bold}
+#message{margin:12px 0;overflow-wrap:anywhere}
+.chartrow{margin:20px 0}
+.chartrow strong,td{overflow-wrap:anywhere}
+.chartrow .line{gap:5px}
+.track{background:var(--soft);height:13px;border-radius:5px;overflow:hidden;margin-top:9px}
+.track i{display:block;background:var(--blue);height:100%;border-radius:5px}
+.chartrow:first-child i{background:var(--orange)}
+#insight{background:var(--soft);padding:16px;border-radius:12px;margin:20px 0;font-size:.97rem}
+#confirm{width:100%}
+#confirm:enabled{background:var(--ink);color:var(--panel)}
+#comparison,#manifest{margin:24px 0}
+#comparison p,#manifest p,dialog p,details p{margin-top:12px}
+table{width:100%;border-collapse:collapse;margin:18px 0}
+td,th{text-align:right;padding:14px 9px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-size:.94rem}
+td:first-child,th:first-child{text-align:left}
+td:last-child{color:var(--blue);font-weight:bold}
+details{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+summary{font-weight:bold;cursor:pointer}
+dialog{width:min(94%,460px)}
+dialog label{display:block;margin:20px 0}
+dialog::backdrop{background:#0c1b36a6}
+footer{padding:0 0 24px}
+footer p{max-width:54em}
+@media(max-width:1110px){
+.workspace{grid-template-columns:1fr}
+#scene{width:60%}.heroText{width:56%}
+nav{order:3;flex-basis:100%;margin-top:5px}
+}
+@media(max-width:740px){
+.wrap{width:94%}
+header{padding:14px 0}
+.brand{font-size:1.26rem;gap:4px}.brand svg{width:32px}.brand b{font-size:.77rem}
+header button{padding:7px 10px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+nav button{font-size:.92rem;padding:6px 2px}
+.heroText{padding:22px 19px 35vw;width:100%}
+h1{font-size:clamp(2rem,8.9vw,3rem)}
+.hero p{font-size:1rem}
+#scene{width:110%;height:35vw}
+.summary{grid-template-columns:1fr 1fr;row-gap:18px;padding:17px 0}
+.metric{padding:0 12px;font-size:.89rem}.metric:nth-child(3){border:0}
+.panel{padding:17px}
+.workspace{margin:16px 0;gap:16px}
+.entry{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 38px;gap:9px}
+.entry label:first-child{grid-column:1/3}
+.entry label:nth-child(2){grid-column:1}
+.entry label:nth-child(3){grid-column:2/4}
+.entry button{grid-column:3;grid-row:1}
+.entry:not(:first-child) label span{position:static;clip-path:none;width:auto;height:auto}
+.actions button{flex:1 1 auto}
+td,th{padding:12px 4px;font-size:.9rem}
+#manifest table,#compare table{table-layout:fixed}
+@media screen{#manifest tr{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:12px 0;border-bottom:1px solid var(--line)}
+#manifest td{border:0;padding:3px;text-align:left}
+#manifest td:before{content:attr(data-label);display:block;color:var(--muted)}
+#manifest thead{display:none}}
+#manifest table,#manifest tbody{display:block}
+}
+@media print{
+header,.hero,.summary,footer,#manifest button,dialog{display:none!important}
+#manifest{display:block!important;margin:0;border:0;box-shadow:none}
+body,#manifest{background:white;color:black}
+}
+:root{--bg:#faf7f0;--ink:#0d2c33;--blue:#116856;--line:#dedfd5;--orange:#ee5538;--soft:#f2f4ee;--red:#b6331f;--mint:#126956}
+:root.dark{--bg:#081c25;--panel:#112d37;--ink:#fff8ed;--blue:#94e4cb;--line:#35515a;--soft:#1c3b43;--red:#ffa182;--mint:#87dbc6}
+.wrap{width:min(92%,1580px)}
+header{padding:19px 0}
+.brand{gap:9px;font-size:1.68rem;letter-spacing:-.067em}
+.brand svg{width:55px;transition:transform .45s}
+.brand:hover svg{transform:rotate(-9deg) scale(1.08)}
+.brand b{letter-spacing:-.03em;font-size:.8rem;margin-left:-4px;color:var(--red)}
+header button{background:transparent;border-color:transparent}
+nav button{font-size:.98rem;padding:.58rem .82rem;position:relative}
+nav button.selected{background:transparent;box-shadow:none}
+nav button.selected:after{content:'';position:absolute;bottom:0;left:17%;right:17%;height:3px;border-radius:6px;background:var(--orange);animation:fill .35s ease-out}
+#theme,#zoom{border:1px solid var(--line);border-radius:50%;width:48px;height:48px;padding:0}
+button.hot{color:white;background:#cf3d25;border-radius:30px;padding:.74rem 1.35rem}
+button.hot:hover:enabled{background:#b4321b}
+#home{position:relative}
+.hero{background:#011420;border-radius:30px;min-height:min(34vw,580px);display:flex;align-items:center;isolation:isolate}
+#truck{height:100%;width:55%;position:absolute;right:0;bottom:0;object-fit:cover;object-position:center 59%;z-index:-2;mask-image:linear-gradient(90deg,transparent,#000 29%)}
+.heroText{z-index:2;position:relative;width:58%;padding:clamp(34px,3.65vw,70px)}
+.eyebrow{letter-spacing:.11em;color:#ffb895;display:flex;align-items:center;gap:11px;font-size:.84rem}
+.eyebrow:before{content:"";width:27px;border-top:2px solid}
+.hero h1{font-size:clamp(3rem,5.25vw,5.2rem);line-height:1.01;font-family:Fraunces,Georgia,serif;letter-spacing:-.054em;margin:22px 0;animation:arrive .65s ease-out}
+h1 em{font-style:normal;color:#ff986b}
+.hero p{font-size:1.1rem;max-width:26em;line-height:1.5;color:#f3eee8}
+.hero .flex{margin-top:28px;gap:14px}
+.hero button{font-size:1rem;border-radius:40px;padding:.79rem 1.3rem}
+.hero .hot{color:#281615;background:#ff835c}
+.hero .hot:hover:enabled{background:#ffa883}
+.ghost{background:#071f2b99;color:#fff;border:1px solid #81929b}
+.ghost:hover:enabled{background:#224451}
+#motion{position:absolute;right:18px;bottom:17px;border-radius:50%;width:44px;min-height:44px;padding:0;color:white;background:#011420ba;border:1px solid #ffffff9c;z-index:4}
+#flakes{inset:0;position:absolute;overflow:hidden;pointer-events:none}
+#flakes i{position:absolute;background:#fff;border-radius:50%;top:-10px;animation:fall linear infinite;opacity:.73}
+@keyframes fall{0%{transform:translate(0,0);opacity:0}10%{opacity:.82}100%{transform:translate(-54px,800px);opacity:.1}}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes arrive{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pulseIn{from{opacity:.5;transform:scale(.97)}to{opacity:1;transform:none}}
+.track i,#meter i{transform-origin:left;animation:fill .8s cubic-bezier(.2,.7,.2,1)}
+#workspace,#manifest,#comparison,#gifts,.shelter,dialog[open]{animation:arrive .42s ease-out}
+.summary{border:0;background:transparent;padding:35px 0;border-bottom:1px solid var(--line);border-radius:0;gap:0}
+.metric{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:17px;padding:0 2.1vw;font-size:.97rem}
+.metric:first-child{padding-left:0}
+.metric:last-child{padding-right:0}
+.metric svg{grid-row:1/3;width:59px;height:59px;padding:14px;border-radius:50%;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;background:#f9dfd0;color:#9b351d}
+.metric:nth-child(2) svg{background:#dce8f7;color:#20497c}
+.metric:nth-child(3) svg{background:#ffebbf;color:#8c4906}
+.metric:last-child svg{background:#d9eee3;color:#16614a}
+.metric b{grid-column:2;line-height:1.1}
+.metric b.changed{animation:pulseIn .4s ease-out}
+#network{margin:37px 0}
+#network h2,#gifts h2{font:400 clamp(1.95rem,3vw,3rem)/1.12 Fraunces,Georgia,serif;letter-spacing:-.055em;margin-bottom:8px}
+#network .line>div>p{font-size:1rem;color:var(--muted)}
+#filters{display:flex;gap:5px;flex-wrap:wrap;background:var(--soft);padding:5px;border-radius:30px}
+#filters button{font-size:.93rem;padding:8px 16px;border:0;background:transparent;color:var(--muted);border-radius:25px}
+#filters [aria-pressed=true]{background:var(--ink);color:var(--panel)}
+#locations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:24px}
+.shelter{background:var(--panel);border:1px solid var(--line);border-radius:21px;overflow:hidden;transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column}
+.shelter:hover{transform:translateY(-4px);box-shadow:0 12px 27px var(--shadow)}
+.shelter .building{position:relative;background:var(--tint);overflow:hidden;height:119px}
+.building svg{display:block;position:absolute;bottom:0;right:0;height:100%;width:auto}
+.building strong{position:absolute;top:17px;left:17px;background:#fffdf5;color:#102b32;padding:6px 13px;border-radius:30px}
+.shelter .info{padding:22px;display:flex;flex-direction:column;gap:14px;flex:1}
+.info h3{font-size:1.27rem;overflow-wrap:anywhere}
+.info .track{margin:0}
+.info .line{margin-top:auto}
+.info button{color:var(--blue);padding:0;text-align:left;min-height:35px}
+#campaign{padding:clamp(22px,3vw,45px);display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;background:#0a3939;color:#fffcf3;border-radius:24px;margin:32px 0}
+#campaign h2{font-size:1.65rem;margin-bottom:12px}
+#campaign p{font-size:1rem;color:#d8efdf}
+#meter{height:18px;background:#ffffff30;overflow:hidden;border-radius:10px;margin:15px 0 19px}
+#meter i{display:block;height:100%;background:#ff926d}
+#campaign button{background:#ffefe0;color:#183b38;border:0;border-radius:50px}
+#history{margin:20px 0}
+#history li{border-bottom:1px solid var(--line);padding:14px 0;overflow-wrap:anywhere}
+#history ol{padding-left:26px}
+#giftTag{width:100%;padding:12px;border-radius:9px;background:var(--panel);color:var(--ink);border:1px solid var(--line);font:inherit;margin-top:8px}
+.quick{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+#homeError{color:var(--red);margin:16px 0}
+#homeError:empty{display:none}
+#comparison,#manifest,#gifts,.workspace{margin-top:26px;margin-bottom:30px}
+#comparison h2,#manifest h2,#workspace h2{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:1.65rem}
+footer{border-top:1px solid var(--line);padding:22px 0;font-size:.93rem}
+html.paused *,html.paused *:before,html.paused *:after{animation:none!important;transition:none!important}
+html.paused #flakes{display:none}
+@media(max-width:1210px){
+.metric{column-gap:10px;padding:0 12px}
+.metric svg{width:46px;height:46px;padding:11px}
+header{gap:8px}
+nav{gap:0}
+nav button{padding:.55rem .58rem}
+}
+@media(max-width:1040px){
+.metric{display:block}.metric svg{display:none}
+#truck{width:57%;object-position:55% center}
+.heroText{width:60%}
+#locations{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hero .flex{gap:8px}.hero button{padding:.7rem .95rem}
+}
+@media(max-width:820px){
+#truck{width:100%;height:auto;aspect-ratio:1.65;position:relative;display:block;mask-image:linear-gradient(180deg,transparent,#000 25%);margin-top:-7%}
+.hero{display:block}.heroText{width:100%;padding:30px 24px 0}
+.hero h1{font-size:clamp(2.4rem,9.6vw,4.1rem);margin:16px 0}
+.hero .flex{margin-top:19px}
+.eyebrow{font-size:.76rem}
+.hero p{font-size:1rem}
+#campaign{grid-template-columns:1fr}
+nav{display:flex;flex-wrap:wrap;justify-content:center}
+nav button{padding:6px 9px;font-size:.9rem}
+.summary{row-gap:22px;padding:25px 0}
+}
+@media(max-width:740px){
+.wrap{width:94%}.metric:nth-child(3){padding-left:0}
+#locations{grid-template-columns:1fr}
+#network{margin:24px 0}
+#filters button{padding:8px 12px}
+.hero button{font-size:.94rem}
+.brand{font-size:1.27rem;gap:6px}.brand svg{width:38px}
+#theme,#zoom{width:42px;height:42px;min-height:42px}
+header{padding:12px 0}
+}
+@media print{#home,#network,#gifts{display:none!important}#manifest table{display:table}#manifest tbody{display:table-row-group}}
+/* Reading settings */
+:root{font-size:125%;--ink:#102e33;--muted:#374e56;--blue:#00634f;--mint:#00654f;--red:#a3311b;--field:#718589;--line:#ced9d6;--soft:#edf3ef;--tintBg:#e0f4ec;--focus:#0656bd;--bar:#b53f24}
+:root.big{font-size:143.75%}
+:root.dark{--bg:#071c24;--panel:#102e37;--ink:#f8fcf9;--muted:#d1e4ea;--blue:#8ef0d3;--mint:#8ef0d3;--red:#ffb295;--field:#85a3ab;--line:#385963;--soft:#1b414b;--tintBg:#16483f;--focus:#ffcf73;--bar:#ffb295}
+body{line-height:1.54}
+button,nav button,#filters button,label,.metric,.muted,footer,#status,th,td,#message,#insight,details p,#comparison p,select{font-size:1rem}
+button{line-height:1.25;min-height:48px}
+button:not(.plain,.hot,.ghost,.selected):disabled{opacity:1;background:var(--soft);color:var(--muted);border-style:dashed}
+input,#giftTag,button:not(.plain,.hot,.ghost),#zoom,#theme{border-color:var(--field)}
+input{font-weight:600}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.hero :focus-visible,#campaign :focus-visible{outline-color:#ffdc95}
+header{display:grid;grid-template-columns:auto 1fr auto;gap:10px;padding:16px 0}
+nav{justify-content:center;gap:4px}
+nav button{padding:.65rem .69rem;white-space:normal}
+nav button.selected{background:var(--ink);color:var(--panel);border-radius:30px}
+nav button.selected:hover{background:var(--ink);color:var(--panel)}
+nav button.selected:after{display:none}
+.tools{gap:6px;justify-content:flex-end}
+.tools button,#zoom,#theme{font-size:.92rem;width:auto;height:auto;padding:10px 13px;border-radius:30px}
+.brand{font-size:1.56rem}
+.heroText{width:56%}
+.heroText p{max-width:22em;text-shadow:0 1px 4px #021523}
+.hero .ghost,.hero .ghost:hover{background:#112f39;color:white}
+#truck{mask-image:linear-gradient(90deg,transparent,#000 32%)}
+#motion{min-width:46px}
+.metric{font-weight:600;padding:0 1.4vw;column-gap:14px;min-width:0}
+.metric b{font-size:clamp(1.65rem,2.6vw,2.45rem);overflow-wrap:anywhere}
+.summary{padding:27px 0}
+#filters{border:1px solid var(--line)}
+#filters button{font-size:.95rem}
+#filters [aria-pressed=true]:hover{background:var(--ink)}
+#network .line>div>p{max-width:40em}
+#planner .stockline{display:flex;gap:10px}
+#planner .stockline label{font-size:1.04rem}
+#planner input{font-size:1rem}
+.entry{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) 48px}
+.entry label span,.entry:not(:first-child) label span{display:block;position:static;clip-path:none;overflow:visible;width:auto;height:auto;font-size:.95rem;font-weight:bold}
+.entry button{font-size:1.5rem;min-height:50px;color:var(--red)}
+.entry button:disabled{visibility:hidden}
+.entry:focus-within{border-bottom-color:var(--blue)}
+.entry input{padding:.5rem}
+.stockline .flex{max-width:100%}
+#planner .actions button{flex:1 1 auto}
+#result .chartrow .track,.shelter .track{background:var(--line);height:14px}
+#result .chartrow i,.shelter .track i{background:var(--blue)}
+#chart .chartrow:first-child i{background:var(--blue)}
+#insight,.tip{background:var(--tintBg);padding:17px 20px;border-radius:14px;line-height:1.55}
+#status{padding:5px 14px;border-radius:24px;background:var(--tintBg)}
+#confirm:enabled:hover{background:var(--ink)}
+#status,.tagline{font-weight:bold}
+#workspace .panel h2,#comparison h2,#manifest h2,#gifts h2{font-size:clamp(1.5rem,2.35vw,2.12rem);line-height:1.2}
+#workspace .muted,.helptext{margin-top:12px;color:var(--muted)}
+#planner,#result{min-width:0}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px;margin:26px 0}
+.method{padding:24px;background:var(--soft);border-radius:17px;border:1px solid var(--line)}
+.method:last-child{background:var(--tintBg)}
+.method strong{font-size:1.85rem;color:var(--bar);letter-spacing:-.04em;display:block}
+.method:last-child strong{color:var(--mint)}
+#comparison .method p{margin:5px 0 0}
+#comparison .compareRow{padding:20px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(160px,1fr) minmax(0,2fr);align-items:center;gap:12px}
+.compareRow h3{overflow-wrap:anywhere}
+.pair{display:grid;grid-template-columns:7.2rem 1fr 4rem;align-items:center;gap:15px;margin:5px 0}
+.pair b{text-align:right}
+.pair .track{margin:0;background:var(--line);height:17px}
+.pair:first-child i{background:var(--bar)}
+#compare{margin-bottom:25px}
+#history ol{padding:0;list-style:none}
+#history li{display:grid;grid-template-columns:auto minmax(140px,1fr) auto auto;gap:22px;align-items:center;padding:18px 0}
+#history li strong{color:var(--mint);font-size:1.15rem}
+#history li time{color:var(--muted)}
+#history li:before{content:'♥';display:grid;place-items:center;color:var(--red);width:50px;height:50px;border-radius:50%;background:var(--soft);font-size:1.2rem}
+#giftTotal{font-size:1.25rem;font-weight:700}
+#giftHint{color:var(--blue);margin-bottom:18px;font-weight:700}
+#giftFeedback{margin:18px 0 0}
+#giftFeedback:empty{display:none}
+dialog{width:min(94%,570px);max-height:90dvh;overflow:auto}
+dialog button[data-qty]{flex:1}
+.quick button[aria-pressed=true]{color:var(--panel);background:var(--ink)}
+#guide h3{margin-top:21px}
+#guide p{margin-top:5px}
+#guide .line{gap:16px}
+#guide .actions button{flex:1}
+#readout{padding:16px 21px;margin-top:18px;background:var(--tintBg);border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+#readout[hidden]{display:none}
+#readout p{max-width:70ch}
+#readout button,#campaign button{min-height:48px}
+.tagline{color:var(--blue)}
+#manifest tbody tr:nth-child(odd){background:var(--soft)}
+#manifest td:last-child{font-size:1.14rem}
+#manifest .actions{margin-top:20px}
+#sheetState{background:var(--tintBg);border-radius:12px;padding:15px}
+#homeError:not(:empty){padding:15px;border:2px solid var(--red);border-radius:14px}
+@media(min-width:1151px){#result{position:sticky;top:20px}}
+@media(max-width:1500px){header{grid-template-columns:auto auto;row-gap:10px}header nav{grid-row:2;grid-column:1/-1;gap:10px}.metric svg{width:48px;height:48px;padding:10px}}
+@media(min-width:1501px){.big header{grid-template-columns:auto auto}.big nav{grid-row:2;grid-column:1/-1}}
+@media(max-width:1150px){.workspace{grid-template-columns:1fr}.summary{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}.metric:nth-child(3){border:0;padding-left:0}.metric{padding-left:24px}.heroText{width:60%}}
+@media(max-width:820px){
+ header{display:flex;gap:11px}.tools{justify-content:start}.tools button,#zoom,#theme{padding:9px 12px}
+ header nav{gap:5px;justify-content:start}
+ nav button{font-size:.94rem;padding:10px 12px}
+ #truck{mask-image:linear-gradient(180deg,transparent,#000 25%)}
+ .heroText{width:100%}.hero h1{font-size:clamp(2.05rem,8.6vw,3.4rem)}
+ .heroText p{max-width:100%}
+ #history li{grid-template-columns:1fr;gap:5px}#history li:before{display:none}
+ .split,#comparison .compareRow{grid-template-columns:1fr}
+ .pair{grid-template-columns:1fr auto;gap:4px 9px;margin:12px 0}
+ .pair .track{grid-row:2;grid-column:1/-1}
+ .metric{padding:0 10px}
+ #locations{grid-template-columns:1fr}
+ #readout p{overflow-wrap:anywhere}
+}
+@media(max-width:740px){
+ .entry{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 48px}
+ .entry input{width:100%}
+ .metric{font-size:.94rem}
+ #manifest tr{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #manifest td{font-size:1rem}
+ #filters button{padding:10px 11px}
+ .heroText{padding:26px 18px 0}
+ .hero .flex button{width:100%}
+ #network h2{font-size:1.75rem}
+ .panel{padding:16px}
+ .wrap{width:93%}
+ .info .line{gap:5px}
+ .metric b{font-size:1.55rem}
+ #manifest td:before{font-size:.91rem;font-weight:400}
+}
+@media(max-width:430px){
+ .entry{grid-template-columns:minmax(0,1fr) 44px}
+ .entry label:first-child{grid-column:1}
+ .entry button{grid-column:2}
+ .entry label:nth-child(2),.entry label:nth-child(3){grid-column:1/-1}
+ .stockline{padding:12px}
+ .tools{gap:5px}
+ #theme,#zoom,.tools button{font-size:.87rem}
+ .hero h1{font-size:1.8rem}
+ .metric{overflow-wrap:anywhere}
+}
+@media print{
+ #readout,.summary,#home,#workspace,#comparison,#gifts,#network,header,footer,dialog{display:none!important}
+ :root,:root.dark{color-scheme:light;--panel:white;--ink:black;--muted:#243238;--blue:black;--soft:#eee;--line:#888;--tintBg:#eee;font-size:12pt}
+ #manifest,#manifest[hidden]{display:block!important}
+ #manifest table{display:table}#manifest tbody{display:table-row-group}
+ #manifest thead{display:table-header-group}#manifest tr{display:table-row;break-inside:avoid}
+ #manifest td:before{display:none}
+}
+
+input:user-invalid{border:2px solid var(--red)}
+html{scroll-padding-top:18px}
+#home .heroText>.flex button{min-height:52px}
+#campaign button:hover{background:#ffd6b6}
+#result #confirm:disabled{opacity:1;color:var(--muted);background:var(--soft)}
+#comparison .muted{max-width:64ch}
+@media (min-width:1501px) and (max-width:1700px){nav button{padding:.5rem}}
+
+#draftbar{margin:0 0 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px}
+#draftbar b{font-size:.93rem;color:var(--blue)}
+#impact{background:var(--tintBg);border-left:5px solid var(--blue);padding:20px 24px;border-radius:14px;margin:16px 0 22px;overflow-wrap:anywhere}
+#impactText{font-weight:bold;font-size:1.15rem;margin:6px 0}
+#impact p:last-child{color:var(--muted)}
+#requestDialog input{margin:6px 0}
+#requestDialog label{margin:14px 0}
+#requestDialog h2{font:400 1.7rem Fraunces,Georgia,serif}
+#requestWarning:empty{display:none}
+#requestWarning{margin:10px 0}
+#history li .delta{grid-column:2/-1;color:var(--blue);font-weight:600}
+@media(max-width:820px){#history li .delta{grid-column:1}}
+@media print{#draftbar,#impact{display:none!important}}
+
+#draftbar b{display:inline-flex;align-items:center;gap:10px}
+#draftbar b:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--bar)}
+#connection{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;margin-bottom:16px;border-radius:14px;background:var(--soft);color:var(--ink)}
+#connection p{max-width:70ch}
+#connection.busy p:before{content:"";display:inline-block;width:16px;height:16px;border:3px solid var(--line);border-top-color:var(--blue);border-radius:50%;margin-right:10px;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#connection.failed{border-left:5px solid var(--red)}
+#connection.failed p{font-weight:bold}
+input::placeholder{color:var(--muted);opacity:.8}
+@media print{#connection{display:none!important}}
