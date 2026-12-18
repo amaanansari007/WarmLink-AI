@@ -229,3 +229,16 @@
 #cloudBody button{min-height:48px}
 @media(max-width:540px){#sharedPlan button,#cloudBody button{width:100%}}
 @media print{#cloudBox{display:none!important}}
+#askPlan{margin:12px 0;background:var(--soft);color:var(--blue);border-radius:24px;padding:11px 18px}
+#coach{width:min(94vw,630px);max-height:90dvh;overflow:auto;overflow-wrap:anywhere}
+#coach h2{margin-top:14px}
+#coachOptions{gap:10px;flex-wrap:wrap}
+#coachOptions button{font-size:.94rem;flex:1 1 auto;min-height:46px}
+#coachOptions [aria-pressed=true]{background:var(--ink);color:var(--panel)}
+#coach select,#coach input{width:100%;margin-top:8px}
+#coachFacts{margin-top:22px;border-radius:16px;background:var(--tintBg);padding:20px;line-height:1.6}
+#coachFacts strong{color:var(--mint);display:block;margin-bottom:6px}
+#coachFacts div+div{padding-top:10px;margin-top:10px;border-top:1px solid var(--line)}
+#coachAI{border-top:1px solid var(--line)}
+#coachReply{white-space:pre-line;margin-top:14px}
+@media print{#coach,#askPlan{display:none!important}}

@@ -1061,6 +1061,19 @@ header{flex-wrap:wrap}
 #cloudBody button{min-height:48px}
 @media(max-width:540px){#sharedPlan button,#cloudBody button{width:100%}}
 @media print{#cloudBox{display:none!important}}
+#askPlan{margin:12px 0;background:var(--soft);color:var(--blue);border-radius:24px;padding:11px 18px}
+#coach{width:min(94vw,630px);max-height:90dvh;overflow:auto;overflow-wrap:anywhere}
+#coach h2{margin-top:14px}
+#coachOptions{gap:10px;flex-wrap:wrap}
+#coachOptions button{font-size:.94rem;flex:1 1 auto;min-height:46px}
+#coachOptions [aria-pressed=true]{background:var(--ink);color:var(--panel)}
+#coach select,#coach input{width:100%;margin-top:8px}
+#coachFacts{margin-top:22px;border-radius:16px;background:var(--tintBg);padding:20px;line-height:1.6}
+#coachFacts strong{color:var(--mint);display:block;margin-bottom:6px}
+#coachFacts div+div{padding-top:10px;margin-top:10px;border-top:1px solid var(--line)}
+#coachAI{border-top:1px solid var(--line)}
+#coachReply{white-space:pre-line;margin-top:14px}
+@media print{#coach,#askPlan{display:none!important}}
 </style></head>
 <body><div class="wrap">
 <header>
@@ -1118,7 +1131,7 @@ WarmLink<b>AI</b></div>
 </form>
 <section id="result" class="panel">
 <div class="line"><h2>Proposed delivery</h2><span id="status"></span></div>
-<p id="message" role="status"></p><div id="chart"></div><div id="insight" hidden></div>
+<p id="message" role="status"></p><button id="askPlan" type="button">Explore this plan →</button><div id="chart"></div><div id="insight" hidden></div>
 <div id="sharedPlan" hidden>
 <h3>Shared plans</h3>
 <p>Save requests for your team, then confirm this split to keep a record. No deliveries are sent. Use sample names only.</p>
@@ -1190,6 +1203,21 @@ WarmLink<b>AI</b></div>
 <div class="line"><h2 id="cloudTitle">Shared plans</h2><button id="cloudClose">Close</button></div>
 <p id="cloudMessage" role="status"></p><div id="cloudBody"></div>
 </dialog>
+<dialog id="coach" aria-labelledby="coachTitle">
+<div class="line"><div class="tagline">Plan assistant</div><button id="coachClose">Close</button></div>
+<h2 id="coachTitle">Explore this plan</h2>
+<p id="coachTotals"></p>
+<div class="flex" id="coachOptions"><button id="explainSplit">Why this split?</button><button id="showGaps">Largest shortages</button><button id="extraStock">Extra blankets</button></div>
+<label id="coachPick">Shelter<select id="coachRow"></select></label>
+<label id="coachSupply" hidden>Extra blankets to try<input id="coachQty" type="number" min="0" step="1" value="20" required></label>
+<div id="coachFacts" role="status"></div>
+<p class="muted">Calculated locally. Exploring leaves your stock and assignments unchanged.</p>
+<form id="coachAI" hidden>
+<label>Ask about this view<input id="coachQuestion" required maxlength="300" placeholder="Why does the coldest shelter get more?"></label>
+<p>Your question and numbered shelter data go to the AI service. Use shelter numbers and omit personal details.</p>
+<button id="coachSend" class="hot">Ask AI</button>
+<div id="coachReply" role="status"></div>
+</form></dialog>
 <script>
 const sum=a=>a.reduce((s,v)=>s+v,0);
 function coldestFirst(rows,supply){
@@ -2140,6 +2168,82 @@ if(onStage){
  cloudBox.oncancel=e=>{if(cloudBusy)e.preventDefault()};
  cloudBox.onclose=()=>{cloudView++};
 }
+
+// Enable only after the protected same-origin /assist route is deployed.
+const assistantEnabled=false;
+(()=>{
+ const box=$('coach'),facts=$('coachFacts'),qty=$('coachQty'),pick=$('coachRow');
+ const modes=['explainSplit','showGaps','extraStock'];
+ let snapshot,mode,flight=null,extra=0;
+ function cancel(){
+  flight?.abort();flight=null;
+  $('coachReply').textContent='';$('coachSend').disabled=false;
+ }
+ function render(next){
+  cancel();mode=next;extra=0;
+  const {rows,s,allocation:a}=snapshot;
+  modes.forEach(id=>$(id).setAttribute('aria-pressed',String(mode===id)));
+  $('coachPick').hidden=mode!==modes[0];$('coachSupply').hidden=mode!==modes[2];
+  facts.replaceChildren();
+  const show=(title,text)=>facts.append(el('strong',title),el('div',text));
+  const name=i=>(i+1)+'. '+rows[i].name;
+  if(mode===modes[0]){
+   const i=Number(pick.value);
+   show(name(i)+' · '+a[i]+' of '+rows[i].need,explanation(rows,s,a,i));
+  }else if(mode===modes[1]){
+   const gaps=rows.map((r,i)=>({i,n:r.need-a[i]})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n);
+   facts.append(el('strong',gaps.length?sum(gaps.map(x=>x.n))+' blankets still needed':'Every request is covered.'));
+   for(const g of gaps)facts.append(el('div',name(g.i)+' · '+g.n+' still needed'));
+  }else{
+   extra=qty.valueAsNumber;
+   if(!integer(extra,0,10000-s)){
+    facts.textContent='Enter a whole number from 0 to '+(10000-s)+'.';$('coachSend').disabled=true;return;
+   }
+   if(simulate(rows,s).plan.some((n,i)=>a[i]!==n)){
+    facts.textContent='The server uses a different rule. This estimate is unavailable.';$('coachSend').disabled=true;return;
+   }
+   const {plan,reserve}=simulate(rows,s+extra);
+   show(sum(plan)+' planned · '+statistics(rows,plan).short+' still needed',reserve+' in reserve. Only changed allocations appear below.');
+   plan.forEach((n,i)=>{if(n!==a[i])facts.append(el('div',name(i)+' · '+a[i]+' → '+n+' blankets'))});
+  }
+ }
+ $('askPlan').onclick=()=>{
+  snapshot=current;cancel();$('coachAI').hidden=!(onStage&&assistantEnabled&&snapshot);
+  $('coachQuestion').value='';
+  if(!snapshot){$('coachTotals').textContent='Wait for a valid plan, then reopen this window.';facts.replaceChildren();
+   for(const id of ['coachOptions','coachPick','coachSupply'])$(id).hidden=true;
+  }else{
+   $('coachOptions').hidden=false;
+   const {rows,s,allocation}=snapshot;
+   $('coachTotals').textContent=s+' in stock · '+sum(allocation)+' planned · '+statistics(rows,allocation).short+' still needed';
+   pick.replaceChildren();rows.forEach((r,i)=>{const opt=el('option',(i+1)+'. '+r.name);opt.value=String(i);pick.append(opt)});
+   pick.value='0';qty.max=10000-s;qty.value=Math.min(20,10000-s);render(modes[0]);
+  }
+  box.showModal();
+ };
+ modes.forEach(id=>$(id).onclick=()=>render(id));
+ pick.onchange=()=>render(modes[0]);qty.oninput=()=>render(modes[2]);
+ $('coachClose').onclick=()=>box.close();box.onclose=cancel;
+ $('coachAI').onsubmit=async e=>{
+  e.preventDefault();
+  const question=$('coachQuestion').value.trim(),reply=$('coachReply');
+  if(!assistantEnabled||!onStage||flight||$('coachSend').disabled)return;
+  if(!question||question.length>300){reply.textContent='Enter a question of up to 300 characters.';return}
+  if(!snapshot||snapshot!==current){reply.textContent='The plan changed. Reopen the assistant.';return}
+  const controller=new AbortController();flight=controller;
+  const timeout=setTimeout(()=>controller.abort(),20000);
+  $('coachSend').disabled=true;reply.textContent='Preparing an explanation…';
+  try{
+   const payload={question,view:mode,stock:snapshot.s,requests:snapshot.rows.map(({need,temp})=>({need,temp})),shelter:mode===modes[0]?Number(pick.value)+1:null,extra};
+   const res=await fetch(apiPath('assist'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:controller.signal,redirect:'error'});
+   if(!res.ok)throw Error('Unavailable');
+   const data=await res.json();
+   if(!hasText(data.answer)||data.answer.length>2000)throw Error('Invalid answer');
+   if(flight===controller)reply.textContent=snapshot===current?'AI explanation · Check figures against the plan above.\n'+data.answer:'Plan changed. Reopen the assistant.';
+  }catch{if(flight===controller)reply.textContent='AI unavailable. The local calculations above are still available.'}
+  finally{clearTimeout(timeout);if(flight===controller){flight=null;$('coachSend').disabled=false}}
+ };
+})();
 
 // Drafts stay local. Shared saves require an explicit action.
 const key='warmLink.demo.v5';

@@ -62,7 +62,7 @@ WarmLink<b>AI</b></div>
 </form>
 <section id="result" class="panel">
 <div class="line"><h2>Proposed delivery</h2><span id="status"></span></div>
-<p id="message" role="status"></p><div id="chart"></div><div id="insight" hidden></div>
+<p id="message" role="status"></p><button id="askPlan" type="button">Explore this plan →</button><div id="chart"></div><div id="insight" hidden></div>
 <div id="sharedPlan" hidden>
 <h3>Shared plans</h3>
 <p>Save requests for your team, then confirm this split to keep a record. No deliveries are sent. Use sample names only.</p>
@@ -97,6 +97,21 @@ WarmLink<b>AI</b></div>
 <div class="line"><h2 id="cloudTitle">Shared plans</h2><button id="cloudClose">Close</button></div>
 <p id="cloudMessage" role="status"></p><div id="cloudBody"></div>
 </dialog>
+<dialog id="coach" aria-labelledby="coachTitle">
+<div class="line"><div class="tagline">Plan assistant</div><button id="coachClose">Close</button></div>
+<h2 id="coachTitle">Explore this plan</h2>
+<p id="coachTotals"></p>
+<div class="flex" id="coachOptions"><button id="explainSplit">Why this split?</button><button id="showGaps">Largest shortages</button><button id="extraStock">Extra blankets</button></div>
+<label id="coachPick">Shelter<select id="coachRow"></select></label>
+<label id="coachSupply" hidden>Extra blankets to try<input id="coachQty" type="number" min="0" step="1" value="20" required></label>
+<div id="coachFacts" role="status"></div>
+<p class="muted">Calculated locally. Exploring leaves your stock and assignments unchanged.</p>
+<form id="coachAI" hidden>
+<label>Ask about this view<input id="coachQuestion" required maxlength="300" placeholder="Why does the coldest shelter get more?"></label>
+<p>Your question and numbered shelter data go to the AI service. Use shelter numbers and omit personal details.</p>
+<button id="coachSend" class="hot">Ask AI</button>
+<div id="coachReply" role="status"></div>
+</form></dialog>
 <script>
 /*JS*/
 </script></body></html>
