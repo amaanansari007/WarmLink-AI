@@ -11,7 +11,8 @@
 <div class="brand"><svg viewBox="0 0 64 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M32 55C21 46 3 33 3 19C3 3 21 -1 32 12C43 -1 61 3 61 19C61 33 43 46 32 55Z" fill="#ed4a30"/><path d="M5 28Q8 37 32 55L44 45L26 26L19 32Z" fill="#bb261b"/><path d="M13 18L23 36L32 22L41 36L51 18" fill="none" stroke="#fff7e9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 11Q17 4 28 14M37 14Q45 5 53 11M26 44L32 49L38 44" fill="none" stroke="#ffd2ae" stroke-width="1.9" stroke-linecap="round" stroke-dasharray="2 4"/></svg>
 WarmLink<b>AI</b></div>
 <button id="menuButton" type="button" aria-controls="sections preferences" aria-expanded="false"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6H21M3 12H21M3 18H21"/></svg>Menu</button>
-<nav id="sections" aria-label="Workspace"><button data-page="home">Overview</button><button data-page="workspace">Planner</button><button data-page="directory">Shelters</button><button data-page="gifts">Donations</button><button data-page="lab">What if?</button><button data-page="comparison">Compare</button><button data-page="dispatch">Deliveries</button><button data-page="analytics">Impact</button></nav>
+<nav id="sections" aria-label="Workspace"><button data-page="home">Overview</button><button data-page="directory">Shelters</button><button data-page="gifts">Donations</button><button data-page="workspace">Planner</button><button data-page="dispatch">Deliveries</button><button id="more" aria-controls="extra" aria-expanded="false">More ▾</button>
+<div id="extra" hidden><button data-page="lab">Try a scenario</button><button data-page="comparison">Compare plans</button><button data-page="analytics">Impact</button></div></nav>
 <div class="flex tools" id="preferences"><button id="help">How to use</button><button id="zoom" aria-label="Increase text size" aria-pressed="false">A+</button><button id="theme" aria-label="Toggle dark mode" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3A9 9 0 1 0 21 14Z"/></svg></button></div>
 </header>
 <div id="mobileContext"><strong id="sectionLabel"></strong><button type="button" id="summaryToggle" aria-controls="metrics" aria-expanded="false">Show totals</button></div>
@@ -20,35 +21,35 @@ WarmLink<b>AI</b></div>
 <div id="readout" hidden role="status"><p id="receipt"></p><button id="dismiss">Dismiss</button></div>
 <section id="home">
 <div class="hero">
-<div class="heroText"><div class="eyebrow">Kanpur · Winter relief network</div>
+<div class="heroText"><div class="eyebrow">Kanpur · Winter relief</div>
 <h1>Share warmth.<br><em>Close the gap.</em></h1>
-<p class="purpose">Plan how to share blankets across shelters when supplies run short.</p><p id="intro">See where blankets are needed and plan how to share them.</p>
+<p class="purpose">Plan blanket deliveries for Kanpur’s shelters.</p><p id="intro">See where blankets are needed and plan how to share them.</p>
 <div class="flex"><button class="hot" id="giveHome">Add a donation</button><button class="ghost" id="openRequest">Request blankets</button></div>
-</div>
-<img fetchpriority="high" id="truck" alt="Knitted red relief truck carrying wool blankets at dusk" src="data:image/webp;base64,@@truck.webp@@">
-<div id="flakes" aria-hidden="true"></div>
-<button id="motion" aria-label="Pause animation" title="Pause animation">Ⅱ</button>
+<button class="planLink" data-go="workspace">Review the plan →</button></div>
+<img fetchpriority="high" id="truck" alt="A volunteer carrying folded blankets to a red truck" src="data:image/webp;base64,@@truck.webp@@">
+
 </div>
 <p id="homeError" role="alert"></p></section>
 <div class="summary" id="metrics">
 <div class="metric"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7L12 3L20 7V17L12 21L4 17ZM4 7L12 11L20 7M12 11V21M8 5L16 9"/></svg>Blankets in stock<b id="available">100</b></div>
 <div class="metric"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11L12 3L21 11M5 10V21H19V10M10 21V14H14V21"/></svg>Blankets requested<b id="demand">160</b></div>
 <div class="metric"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 20H22ZM12 9V13M12 16V16.4"/></svg>Still needed<b id="gap">60</b></div>
-<div class="metric"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11A9 9 0 1 1 16 4M8 11L12 15L22 4"/></svg>Requests covered<b id="coverage">—</b></div>
+<div class="metric"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11A9 9 0 1 1 16 4M8 11L12 15L22 4"/></svg>Demand covered<b id="coverage">—</b></div>
 </div>
 <section id="impact" hidden aria-live="polite"><h3 id="impactTitle"></h3><p id="impactText"></p><p>Change in the proposed plan when the donation was recorded. No blankets have been dispatched.</p></section>
-<section id="network"><div id="decision" class="line" hidden><div><div class="tagline">Tonight’s plan · WarmLink vs. coldest first</div><h3 id="headline"></h3><p id="trade"></p></div><button data-go="comparison">See the comparison →</button></div><div class="actionsGrid"><button data-go="lab"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3H16M10 3V9L3 20H21L14 9V3M7 14H17"/></svg>Test a scenario<small>Try a different supply →</small></button><button data-go="directory"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11L12 3L21 11M5 10V21H19V10M10 21V14H14V21"/></svg>Find a shelter<small>Filter by need or cold →</small></button><button data-go="workspace"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4H19V21H5ZM8 9L10 11L15 6M8 16H16"/></svg>Planner<small>Review the proposed split →</small></button><button data-go="dispatch"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6H14V17H2ZM14 10H19L22 14V17H14M5 17a2 2 0 1 0 4 0M16 17a2 2 0 1 0 4 0"/></svg>Volunteer board<small>Assign and track trips →</small></button></div>
-<div class="line"><div><h2>Shelter needs</h2><p>See how many blankets each shelter would receive.</p></div>
+<section id="network">
+<div class="line"><div><h2>Shelter needs</h2><p>See what each shelter would receive under the current plan.</p></div>
 <div id="filters"><button data-sort="all" aria-pressed="true">All shelters</button><button data-sort="gap" aria-pressed="false">Most still needed</button><button data-sort="cold" aria-pressed="false">Coldest first</button></div></div>
 <div id="locations"></div>
+<div id="decision" class="line" hidden><div><div class="tagline">Tonight’s plan · WarmLink vs. coldest first</div><h3 id="headline"></h3><p id="trade"></p></div><button data-go="comparison">See the comparison →</button></div>
 <div id="campaign">
-<div><h2>What would one more donation do?</h2><p>Add 10 blankets to see which shelters would receive them.</p></div>
+<div><h2>Have more blankets?</h2><p>Review a donation of 10 blankets or try a different amount without saving.</p></div>
 <div><div class="line"><strong id="goal"></strong><span id="percent"></span></div><div id="meter"><i></i></div>
-<div class="flex"><button id="quickGive">Add 10 blankets</button><button data-go="comparison">Compare plans →</button></div></div>
+<div class="flex"><button id="quickGive">Review donation</button><button data-go="lab">Try a scenario →</button></div></div>
 </div></section>
 <section class="panel" id="gifts" hidden>
 <div class="line"><h2>Donation log</h2><button id="giveLog" class="hot">+ Record donation</button></div>
-<p id="giftTotal"></p><p class="muted">Only donations appear here. Editing stock directly changes the plan without adding a donation. Use Reset workspace in Planner to clear all local entries.</p>
+<p id="giftTotal"></p><p class="muted">Recording a donation increases stock. Manual stock edits stay out of this log.</p>
 <div id="giftStats"></div><div class="toolsRow"><label>Find a donation<input type="search" id="giftSearch" placeholder="Source, date or ID"></label><button id="giftCSV">Export all donations · CSV</button></div><div id="history"></div><button data-go="workspace">See distribution →</button>
 </section>
 <span hidden id="subtitle"></span>
@@ -56,16 +57,16 @@ WarmLink<b>AI</b></div>
 <form id="planner" class="panel">
 <div class="line"><h2>Shelter requests</h2><button type="button" id="add" class="plain">+ Add shelter</button></div>
 <div class="line stockline"><label for="stock">Blankets in stock</label><div class="flex"><input type="number" required id="stock" min="0" max="10000" value="100"><button type="button" id="donate">+ Donation</button></div></div>
-<p class="muted">Enter the number of blankets each shelter needs and its expected low temperature. The plan updates as you type. Changing requests or stock replaces the current delivery board.</p><div class="weatherStrip"><div><strong>Kanpur overnight low</strong><p class="muted">Preview a city forecast for one shelter.</p></div><button id="forecastOpen" type="button">Check forecast ↗</button></div><div id="entries"></div>
-<div class="line actions"><button type="button" id="reset">Reset workspace</button><button class="hot">Update plan &nbsp; →</button></div>
+<p class="muted">Enter each request and overnight low. Edits update the plan and clear existing delivery assignments.</p><div class="weatherStrip"><div><strong>Kanpur overnight low</strong><p class="muted">Optional · Use the city estimate for one shelter.</p></div><button id="forecastOpen" type="button">Check forecast ↗</button></div><div id="entries"></div>
+<div class="line actions"><button type="button" id="reset">Reset demo</button><button class="hot">Recalculate plan</button></div>
 </form>
 <section id="result" class="panel">
 <div class="line"><h2>Proposed delivery</h2><span id="status"></span></div>
 <p id="message" role="status"></p><div id="chart"></div><div id="insight" hidden></div>
 <button id="confirm" disabled>Confirm &amp; view plan</button>
-<div class="flex actions"><button data-go="manifest">View &amp; print</button><button data-go="lab">What if?</button><button data-go="comparison">Compare plans →</button></div><details><summary>How are blankets divided?</summary><p>First aim for 25% of each request, rounded up. Each blanket goes to the shelter with the lowest share covered, then the colder site in a tie. After reaching the target, fill the coldest outstanding request first. Remaining ties follow list order.</p><p>This experimental rule can leave some shelters empty when stock is very low.</p></details>
+<div class="flex actions"><button data-go="manifest">View &amp; print</button><button data-go="lab">Try a scenario</button><button data-go="comparison">Compare plans →</button></div><details><summary>How are blankets divided?</summary><p>First aim for 25% of each request, rounded up. Each blanket goes to the shelter with the lowest share covered, then the colder site in a tie. After reaching the target, fill the coldest outstanding request first. Remaining ties follow list order.</p><p>This experimental rule can leave some shelters empty when stock is very low.</p></details>
 </section></div>
-<section id="comparison" class="panel" hidden><h2>Which shelters get blankets?</h2><p class="muted">All three plans use the same stock. A shelter counts as reached if it gets at least one blanket. Each bar shows the share of that shelter’s request covered.</p><div id="compare"></div><button class="back">← Edit requests</button></section>
+<section id="comparison" class="panel" hidden><h2>Which shelters get blankets?</h2><p class="muted">Each plan uses the same stock. A shelter counts as reached with one blanket. Longer bars mean more of its request is covered.</p><details><summary>How do the three plans work?</summary><p>Coldest first fills the coldest shelter first. Proportional gives each shelter roughly the same percentage of its request. WarmLink aims for a quarter of each request first, then gives priority to colder shelters.</p></details><div id="compare"></div><button class="back">← Edit requests</button></section>
 <section id="manifest" class="panel" hidden><div class="line"><h2>Kanpur · Blanket plan</h2><button id="print" disabled>Print or save PDF</button></div><p id="planID"></p><label class="paper">Coordinator alias (optional)<input id="coordinator" maxlength="36" placeholder="Team A"></label><div class="toolsRow"><button id="planCSV" disabled>Export plan · CSV</button><button id="boardLink" data-go="dispatch" hidden>Assign volunteers →</button></div><p id="sheetState"></p><div id="sheet"></div><p class="muted">WarmLink targets 25% per shelter first, then prioritizes colder shelters. Planning exercise · Manual or forecast temperatures · No deliveries dispatched</p><div class="line actions"><button class="back">← Edit requests</button></div></section>
 <!--features-->
 <footer class="line"><p>Simulation only · Drafts and donations stay in this browser. Volunteer progress lasts for this tab and plan.</p></footer>
@@ -80,10 +81,11 @@ WarmLink<b>AI</b></div>
 <div class="line"><button type="button" id="cancelRequest">Cancel</button><button class="hot">Add shelter</button></div>
 </form></dialog>
 <dialog id="guide" aria-labelledby="guideTitle"><div class="line"><h2 id="guideTitle">Using WarmLink</h2><button id="closeGuide">Close</button></div>
-<h3>1. Check shelter needs</h3><p>Overview shows available blankets and how many are still needed. Choose Request blankets to enter a new shelter, or sort existing requests by shortage.</p>
-<h3>2. Add a donation</h3><p>Choose a source and quantity. Check the new stock before recording the donation.</p>
-<h3>3. Planner</h3><p>Change shelter requests or temperatures to see the proposed split. Compare plans to see who would get blankets under each method.</p>
-<h3>4. Try a scenario</h3><p>Choose What if? to adjust a copy without changing your saved plan. Use Copy current plan to start again.</p><h3>5. Review and print</h3><p>Confirm the plan, then print it or select Save as PDF. Open Deliveries to assign sample volunteers and track their progress in Impact. No deliveries are sent.</p>
+<p>Use the sample shelters to practise. Nothing is sent to a shelter or volunteer.</p>
+<h3>1. Check what’s needed</h3><p>Open Shelters to find or edit a request. Use Request blankets to add a new shelter.</p>
+<h3>2. Plan with what you have</h3><p>Record incoming blankets in Donations. In Planner, check each request and overnight low. Choose Why this amount? to see how the split works.</p>
+<h3>3. Review your plan</h3><p>Confirm in Planner to print a copy or assign practice trips in Deliveries. Changing stock or requests resets those trips.</p>
+<details><summary>What’s under More?</summary><p>Try a scenario changes a temporary copy. Compare plans shows three ways to share stock. Impact tracks planned and simulated deliveries.</p></details>
 <div class="line actions"><button data-go="gifts">Donations</button><button class="hot" data-go="workspace">Planner</button></div></dialog>
 <dialog id="donation" aria-label="Add a donation"><form id="amountForm"><h2>Add a donation</h2><p>Choose a source and quantity to update stock. A new plan replaces any volunteer assignments.</p><label>Donation source<select id="giftTag"><option>Individual</option><option>Community group</option><option>Business</option></select></label><div class="quick"><button type="button" data-qty="5">5</button><button type="button" data-qty="10">10</button><button type="button" data-qty="25">25</button><button type="button" data-qty="60">60</button></div><label>Blankets to add<input id="amount" type="number" min="1" required></label><p id="giftHint" aria-live="polite"></p><div class="line"><button type="button" id="cancel">Cancel</button><button class="hot">Record donation</button></div></form></dialog>
 <script>

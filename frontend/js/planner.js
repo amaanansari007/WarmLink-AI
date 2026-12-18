@@ -262,7 +262,7 @@ function renderNetwork(){
  const {rows,s,allocation}=current;
  const total=sum(rows.map(r=>r.need)),used=sum(allocation),gap=total-used;
  $('intro').textContent=gap?
-  'We have '+s+' of the '+total+' blankets requested across '+rows.length+' '+(rows.length===1?'shelter':'shelters')+'. Help cover the last '+gap+'.':
+  s+' of '+total+' blankets available · '+gap+' more needed.':
   'Every request is covered. '+used+' blankets are allocated and '+(s-used)+' remain in reserve.';
  $('goal').textContent=used+' of '+total+' blankets allocated';
  $('percent').textContent=$('coverage').textContent;
@@ -337,7 +337,7 @@ function contribute(count){
  else {page('workspace');form.reportValidity()}
 }
 for(const id of ['giveHome','giveLog','donate'])$(id).onclick=openGift;
-$('quickGive').onclick=()=>{$('giftTag').value='Community group';contribute(10)};
+$('quickGive').onclick=()=>{openGift();$('giftTag').value='Community group';$('amount').value='10';previewGift()};
 document.querySelectorAll('[data-qty]').forEach(b=>b.onclick=()=>{$('amount').value=b.dataset.qty;previewGift()});
 document.querySelectorAll('[data-sort]').forEach(b=>b.onclick=()=>{
  sortMode=b.dataset.sort;
@@ -346,12 +346,19 @@ document.querySelectorAll('[data-sort]').forEach(b=>b.onclick=()=>{
 });
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>page(b.dataset.go));
 const tabs=['home','workspace','comparison','manifest','gifts','lab','dispatch','analytics','directory'];
+function moreTools(open){
+ $('extra').hidden=!open;
+ $('more').setAttribute('aria-expanded',String(open));
+}
+$('more').onclick=()=>moreTools($('extra').hidden);
 function toggleMenu(open){
+ if(!open)moreTools(false);
  $('menuButton').setAttribute('aria-expanded',String(open));
  $('menuButton').lastChild.nodeValue=open?'Close':'Menu';
 }
 $('menuButton').onclick=()=>toggleMenu($('menuButton').getAttribute('aria-expanded')!=='true');
 window.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!$('extra').hidden){moreTools(false);$('more').focus();return}
  if(e.key==='Escape'&&$('menuButton').getAttribute('aria-expanded')==='true'&&!document.querySelector('dialog[open]')){
   toggleMenu(false);$('menuButton').focus();
  }
@@ -367,8 +374,11 @@ function page(id,save=true){
  if($('guide').open)$('guide').close();
  $('readout').hidden=true;$('impact').hidden=true;
  view=id;
+ const toolName=({lab:'Scenario',comparison:'Compare',analytics:'Impact'})[id];
+ $('more').textContent=(toolName || 'More')+' ▾';
+ $('more').classList.toggle('selected',Boolean(toolName));
  toggleMenu(false);
- $('sectionLabel').textContent=({home:'Overview',workspace:'Planner',directory:'Shelters',gifts:'Donations',lab:'What if?',comparison:'Compare',dispatch:'Deliveries',analytics:'Impact',manifest:'Plan sheet'})[id];
+ $('sectionLabel').textContent=({home:'Overview',workspace:'Planner',directory:'Shelters',gifts:'Donations',lab:'Try a scenario',comparison:'Compare',dispatch:'Deliveries',analytics:'Impact',manifest:'Plan sheet'})[id];
  $('summaryToggle').hidden=id==='lab'||id==='home';
  setTotals(id==='home');
  for(const name of tabs)$(name).hidden=name!==id;
@@ -387,22 +397,6 @@ function page(id,save=true){
  if(save){$(id).tabIndex=-1;$(id).focus({preventScroll:true})}
 }
 window.addEventListener('popstate',()=>page(location.hash.slice(1),false));
-function setupMotion(){
- const flakes=$('flakes');
- for(let i=0;i<64;i++){
-  const flake=document.createElement('i'),size=1+Math.random()*4;
-  flake.style.cssText='left:'+(29+Math.random()*75)+'%;width:'+size+'px;height:'+size+'px;animation-duration:'+(9+Math.random()*14)+'s;animation-delay:-'+(Math.random()*18)+'s';
-  flakes.append(flake);
- }
- function pause(value){
-  document.documentElement.classList.toggle('paused',value);
-  $('motion').textContent=value?'▶':'Ⅱ';
-  $('motion').title=value?'Play animation':'Pause animation';
-  $('motion').setAttribute('aria-label',$('motion').title);
- }
- pause(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
- $('motion').onclick=()=>pause(!document.documentElement.classList.contains('paused'));
-}
 $('print').onclick=()=>window.print();
 $('help').onclick=()=>$('guide').showModal();
 $('closeGuide').onclick=()=>$('guide').close();

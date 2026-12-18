@@ -1,5 +1,5 @@
 // Kanpur city centre only. No shelter data leaves the browser for this lookup.
-const weatherURL='https://api.open-meteo.com/v1/forecast?latitude=26.4499&longitude=80.3319&hourly=temperature_2m&timezone=Asia%2FKolkata&forecast_days=2';
+const weatherURL='https://api.open-meteo.com/v1/forecast?latitude=26.4499&longitude=80.3319&hourly=temperature_2m&timezone=Asia%2FKolkata';
 const istDay=ms=>new Date(ms+19800000).toISOString().slice(0,10);
 function overnight(data,ms){
  const day=istDay(ms),next=istDay(ms+86400000);
@@ -28,25 +28,54 @@ function previewWeather(){
  $('weatherUse').disabled=row.temp===forecast.rounded;
  if($('weatherUse').disabled)$('weatherChange').textContent+=' Already matches.';
 }
+function showWeather(f){
+ forecast=f;
+ const time=new Date(f.ms).toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'});
+ $('forecastStatus').replaceChildren(el('strong',f.low+' °C'),el('div',f.day+' 18:00 – '+f.next+' 06:00 IST'),el('div','Retrieved at '+time+' IST'));
+ $('forecastPreview').hidden=false;
+ previewWeather();
+}
 async function getWeather(){
  weatherFlight?.abort();
- const controller=new AbortController();weatherFlight=controller;forecast=null;
- const timeout=setTimeout(()=>controller.abort(),10000);
+ forecast=null;
  const box=$('forecastStatus');
  $('forecastPreview').hidden=true;
- box.textContent='Looking up the overnight low…';
- try{
-  const res=await fetch(weatherURL,{signal:controller.signal,referrerPolicy:'no-referrer',credentials:'omit',cache:'no-store'});
-  if(!res.ok)throw Error('Weather unavailable');
-  const data=await res.json();
-  if(weatherFlight!==controller)return;
-  const f=overnight(data,Date.now());forecast=f;
-  const time=new Date(f.ms).toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'});
-  box.replaceChildren(el('strong',f.low+' °C'),el('div',f.day+' 18:00 – '+f.next+' 06:00 IST'),el('div','Retrieved at '+time+' IST'));
-  $('forecastPreview').hidden=false;previewWeather();
- }catch{
-  if(weatherFlight===controller)box.textContent='Forecast unavailable. Retry or close this window and enter a low manually. Your plan is unchanged.';
- }finally{clearTimeout(timeout);if(weatherFlight===controller)weatherFlight=null}
+ $('weatherRefresh').disabled=true;
+ for(let attempt=0;attempt<2;attempt++){
+  const controller=new AbortController();
+  weatherFlight=controller;
+  const timeout=setTimeout(()=>controller.abort(),8500);
+  box.textContent=attempt?'Trying again with a wider forecast window…':'Looking up the overnight low…';
+  const now=Date.now();
+  const range=attempt?'forecast_days=3':'start_date='+istDay(now)+'&end_date='+istDay(now+86400000);
+  let status=0,reason='Could not connect to Open-Meteo. Check your connection.';
+  try{
+   const res=await fetch(weatherURL+'&'+range,{signal:controller.signal,referrerPolicy:'no-referrer',credentials:'omit',cache:'no-store'});
+   status=res.status;
+   if(!res.ok){
+    reason=status===429?'Open-Meteo has temporarily limited requests. Try again later.':'Open-Meteo returned HTTP '+status+'. Please try again later.';
+    throw Error(reason);
+   }
+   reason='Open-Meteo did not return a complete overnight forecast for these dates. Check your device date.';
+   const f=overnight(await res.json(),Date.now());
+   if(weatherFlight!==controller)return;
+   showWeather(f);
+   return;
+  }catch(err){
+   if(weatherFlight!==controller)return;
+   if(controller.signal.aborted)reason='The forecast request timed out.';
+   if(!attempt && ![401,403,429].includes(status))continue;
+   console.warn('Kanpur forecast:',err.message);
+   box.textContent=reason+' Your plan is unchanged. Close this window to enter a low manually.';
+   return;
+  }finally{
+   clearTimeout(timeout);
+   if(weatherFlight===controller){
+    weatherFlight=null;
+    $('weatherRefresh').disabled=false;
+   }
+  }
+ }
 }
 $('forecastOpen').onclick=()=>{
  if(!form.reportValidity())return;

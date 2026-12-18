@@ -84,7 +84,7 @@ function giftImpact(rows,s,allocation){
  saveDraft();
 }
 
-setupMotion();
+
 loadDraft();
 
 page(location.hash.slice(1),false);

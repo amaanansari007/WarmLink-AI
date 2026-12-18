@@ -4,7 +4,7 @@ from base64 import b64encode
 root=Path(__file__).resolve().parent
 def compile_page():
     html=(root/'shell.html').read_text(encoding='utf8')
-    css='\n'.join((root/'css'/name).read_text(encoding='utf8') for name in ['base.css','features.css'])
+    css='\n'.join((root/'css'/name).read_text(encoding='utf8') for name in ['base.css','features.css','clear.css'])
     parts=['engine','planner','views','scenario','operations','weather','storage']
     js='\n'.join((root/'js'/(name+'.js')).read_text(encoding='utf8') for name in parts)
     html=html.replace('<!--features-->',(root/'pages.html').read_text(encoding='utf8')).replace('/*CSS*/',css).replace('/*JS*/',js)

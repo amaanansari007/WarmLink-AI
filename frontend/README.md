@@ -11,24 +11,24 @@
 ## Two-minute walkthrough
 
 - Open Overview and compare the number of shelters reached using the same stock. One blanket counts as reached. Fully covered is a separate metric.
-- Open What if? and change supply or temperature. Return to Overview to verify the draft is intact. Copy current plan refreshes the scenario. Try a stock of zero and a surplus.
-- Inspect a shelter using Why this amount? The target is 25% per request rounded up, followed by coldest first. This is a deterministic planning rule, not a trained model.
+- Open More → Try a scenario and change supply or temperature. Return to Overview to verify the draft is intact. Restart from current plan refreshes the scenario. Try a stock of zero and a surplus.
+- Inspect a shelter using Why this amount? The target is 25% per request rounded up, followed by coldest first. This is a deterministic planning rule.
 - Record a sample donation before confirming. Find its original receipt in Donations. The CSV export includes all donations even when filtered.
 - Confirm in Planner, export the plan, then assign a sample volunteer. Mark pickup, start the trip and mark delivery. Check Impact. Only the completed job counts toward delivered blankets.
 
 ## Checks before presenting
 
 - Use a private window for clean sample data. The three defaults with 100 blankets should give 79, 13 and 8. Change scenario supply to 150 for 80, 50 and 20 with these three defaults. With Riverside added at 20 blankets and 5 degrees, 150 gives 80, 42, 8 and 20.
-- Check 360, 390, 768 and 1366 pixel widths, both themes and larger text. Swipe the navigation row on narrow screens. Test keyboard Tab, Enter, Escape and browser Back. Inspect the print preview and CSV.
+- Check 360, 390, 768 and 1366 pixel widths, both themes and larger text. Open Menu on phones. Expand More and select Impact. Check the warm cream banner becomes dark teal and the image dims in dark mode. Review donation opens a form. Cancel should leave stock unchanged. Test keyboard Tab, Enter, Escape and browser Back. Inspect the print preview and CSV.
 - Stop the local server, edit supply and check the retry message. Restart the server and click Retry. Check that retry does not add another donation.
 
 ## Storage and scope
 
-Use fictional data. The original browser draft key warmLink.demo.v5 is reused. Drafts and donations are local to a browser profile and origin. Avoid editing from multiple tabs. Reset workspace clears the draft and donations. Volunteer progress is session storage for this tab and confirmed plan. Changing stock or requests replaces it. Export before changing the plan. The coordinator alias and scenario are temporary. Map pins are illustrative. No live weather, shared database, routing, contact, collections or dispatch.
+Use fictional data. The original browser draft key warmLink.demo.v5 is reused. Drafts and donations are local to a browser profile and origin. Avoid editing from multiple tabs. Reset demo clears the draft and donations. Volunteer progress is session storage for this tab and confirmed plan. Changing stock or requests replaces it. Export before changing the plan. The coordinator alias and scenario are temporary. Map pins are illustrative. Planner can fetch an optional Open-Meteo city forecast. Applying it changes only the selected shelter’s temperature and recalculates the plan. There is no shared database or real dispatch in this demo.
 
 ## Development
 
-The included index.html is ready to run. The original server needs only this file. Edit the source files here and run `python frontend/build.py` from the project root to regenerate index.html. This overwrites direct edits to index.html. Fonts, license notices and the truck illustration are embedded. No additional frontend dependencies are required.
+The included index.html is ready to run. The original server needs only this file. Edit the source files here and run `python frontend/build.py` from the project root to regenerate index.html. This overwrites direct edits to index.html. Fonts, license notices and the AI-generated relief image are embedded. No additional frontend dependencies are required.
 
 - shell.html and pages.html define the screens. css contains base styling and feature overrides.
 - js/planner.js coordinates requests and navigation. js/storage.js validates and restores local data.

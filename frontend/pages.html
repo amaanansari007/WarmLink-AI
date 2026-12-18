@@ -1,6 +1,6 @@
 <section id="lab" hidden class="panel chapter">
-<div class="line"><div><div class="tagline">Private scenario · No inventory changes</div><h2>What if supply changes?</h2></div><button id="restoreScenario">Copy current plan</button></div>
-<p class="muted">Try a colder night, another shelter or a larger donation. This sandbox uses the original WarmLink rule and resets on refresh.</p>
+<div class="line"><div><div class="tagline">Practice only · Your plan stays unchanged</div><h2>What if supply changes?</h2></div><button id="restoreScenario">Restart from current plan</button></div>
+<p class="muted">Move the slider to see who would receive more blankets. Refreshing discards this trial.</p>
 <div class="labgrid"><div>
 <div class="supply"><div class="line"><label for="trialStock">Available blankets</label><input id="trialStock" type="number" min="0" max="10000" required></div>
 <input id="slide" aria-label="Adjust available blankets" type="range" min="0" max="300" step="1">
@@ -13,13 +13,13 @@
 <label>Coverage<select id="cover"><option value="">All shelters</option><option>Severe shortage</option><option>High shortage</option><option>Partly covered</option><option>Covered</option></select></label>
 <label>Forecast low<select id="climate"><option value="">All temperatures</option><option value="cold">5 °C or below</option><option value="warm">Above 5 °C</option></select></label>
 <div class="flex"><button id="gridMode">Grid</button><button id="listMode">List</button><button id="mapMode">Map</button></div></div>
-<p class="muted">Shortage bands use the planned share of requests, not medical risk. Severe is below 30%, high is below 60%, partial is below 100%.</p>
+<details><summary>What do the shortage labels mean?</summary><p>They describe how much of a request the plan covers. Severe means under 30%, high means 30% to under 60%, and partly covered means 60% to under 100%. They do not measure medical risk.</p></details>
 <div id="places"></div></section>
 <section id="dispatch" hidden class="panel chapter"><div class="line"><h2>Delivery board</h2><button data-go="manifest">Print plan</button></div>
-<p class="muted">Practice a handoff on this device. No volunteers are contacted. A change to stock or requests starts a new plan.</p>
+<p class="muted">Choose a volunteer, then select Assign to practise a delivery. No one is contacted. Editing the plan clears assignments.</p>
 <div id="jobs"></div><button data-go="workspace" class="hot">Review plan →</button></section>
 <section id="analytics" hidden class="panel chapter"><div class="line"><h2>Relief impact</h2><button data-go="lab">Test a scenario →</button></div>
-<div id="stats"></div><div id="sources"></div><button data-go="gifts">Donation history →</button></section>
+<p class="muted">Compare what the plan covers with the trips you marked delivered in this simulation.</p><div id="stats"></div><div id="sources"></div><button data-go="gifts">Donation history →</button></section>
 <dialog id="why"><div class="line"><h2 id="whyName"></h2><button id="exitWhy">Close</button></div><div id="whyText"></div></dialog>
 <dialog id="slip"><div class="line"><h2>Donation receipt</h2><button id="exitSlip">Close</button></div><div id="slipInfo"></div><button id="downloadSlip">Download receipt</button></dialog>
 <dialog id="forecastBox" aria-labelledby="weatherTitle">
