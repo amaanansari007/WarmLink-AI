@@ -32,6 +32,7 @@ function invalidate(){
  $('impact').hidden=true;
  clearTimeout(recalc);
  revision++;
+ $('cloudNotice').textContent='';
  const rows=readRows(),total=sum(rows.map(r=>r.need)),s=stock.valueAsNumber;
  const valid=Number.isInteger(s)&&s>=0&&s<=10000;
  const demandOK=rows.every(r=>Number.isInteger(r.need)&&r.need>=1&&r.need<=10000);
@@ -42,7 +43,7 @@ function invalidate(){
  $('openRequest').disabled=$('add').disabled=rows.length>=30;
  $('donate').disabled=!valid||s>=10000;
  approve.disabled=true;
- approve.textContent='Confirm & view plan';
+ approve.textContent=onStage?'Use for practice only':'Confirm & view plan';
  cards().forEach(c=>{
 
 
@@ -198,9 +199,9 @@ async function calculate(e){
  },350);
  job.limit=setTimeout(()=>job.controller.abort(),10000);
  try{
-  const response=await fetch('/plan',{signal:job.controller.signal,method:'POST',headers:{'Content-Type':'application/json'},
+  const response=await fetch(apiPath('plan'),{signal:job.controller.signal,method:'POST',headers:{'Content-Type':'application/json'},
    body:JSON.stringify({stock:s,requests:rows.map(({need,temp})=>({need,temp}))})});
-  if(!response.ok)throw Error('Request failed');
+  if(!response.ok)throw Error('HTTP '+response.status);
   const {allocation}=await response.json();
   if(id!==revision)return;
   if(!Array.isArray(allocation)||allocation.length!==rows.length||
@@ -212,9 +213,9 @@ async function calculate(e){
   if(id!==revision)return;
   const problem=job.controller.signal.aborted?'The planner took longer than 10 seconds.':
    error.message==='Invalid allocation'?'The server returned an incomplete plan.':
-   error.message==='Request failed'?'The server could not process these requests.':'The planner could not reach the server.';
+   error.message.startsWith('HTTP ')?'Plan request failed ('+error.message+').' :'The planner could not reach the server.';
   $('status').textContent='Plan unavailable';
-  $('connectionText').textContent=problem+' Check the Python server and retry. Your entries are still here.';
+  $('connectionText').textContent=problem+(onStage?' Check the deployed POST /Prod/plan route.':' Check the Python server and retry.')+' Your entries are still here.';
   $('connection').className='failed';
   $('connection').hidden=false;
   $('retry').hidden=false;

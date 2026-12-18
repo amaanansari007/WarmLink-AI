@@ -1050,6 +1050,17 @@ header{flex-wrap:wrap}
 @media (prefers-reduced-motion:reduce){
  *,*::before,*::after,dialog::backdrop{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+#sharedPlan{border-block:1px solid var(--line);margin:22px 0;padding:18px 0}
+#sharedPlan p,#cloudBox p{line-height:1.5;margin:12px 0}
+#sharedPlan .flex,#cloudBox .flex{display:flex;flex-wrap:wrap;gap:12px}
+#cloudReview,#cloudCommit{background:var(--ink);color:var(--panel)}
+#cloudBox{width:min(92vw,680px);max-height:88dvh;overflow:auto;overflow-wrap:anywhere}
+#cloudBody>div,#cloudBody>details,#cloudBody>label{padding:16px 0;border-top:1px solid var(--line);margin:0}
+#cloudBody>label{display:flex;align-items:center;gap:14px;cursor:pointer}
+#cloudBody input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:var(--blue);min-height:0}
+#cloudBody button{min-height:48px}
+@media(max-width:540px){#sharedPlan button,#cloudBody button{width:100%}}
+@media print{#cloudBox{display:none!important}}
 </style></head>
 <body><div class="wrap">
 <header>
@@ -1061,7 +1072,7 @@ WarmLink<b>AI</b></div>
 <div class="flex tools" id="preferences"><button id="help">How to use</button><button id="zoom" aria-label="Increase text size" aria-pressed="false">A+</button><button id="theme" aria-label="Toggle dark mode" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3A9 9 0 1 0 21 14Z"/></svg></button></div>
 </header>
 <div id="mobileContext"><strong id="sectionLabel"></strong><button type="button" id="summaryToggle" aria-controls="metrics" aria-expanded="false">Show totals</button></div>
-<div id="draftbar"><b>Simulation mode · No deliveries sent</b><span id="storageNote" role="status"></span></div>
+<div id="draftbar"><b id="practiceLabel">Simulation mode · No deliveries sent</b><span id="storageNote" role="status"></span></div>
 <div id="connection" hidden><p role="status" id="connectionText"></p><button id="retry" type="button" hidden>Retry calculation</button></div>
 <div id="readout" hidden role="status"><p id="receipt"></p><button id="dismiss">Dismiss</button></div>
 <section id="home">
@@ -1108,6 +1119,11 @@ WarmLink<b>AI</b></div>
 <section id="result" class="panel">
 <div class="line"><h2>Proposed delivery</h2><span id="status"></span></div>
 <p id="message" role="status"></p><div id="chart"></div><div id="insight" hidden></div>
+<div id="sharedPlan" hidden>
+<h3>Shared plans</h3>
+<p>Save requests for your team, then confirm this split to keep a record. No deliveries are sent. Use sample names only.</p>
+<div class="flex"><button id="cloudReview">Review &amp; save</button><button id="cloudLoad">Saved requests</button><button id="cloudHistory">Plan history</button></div>
+<p id="cloudNotice" role="status"></p></div>
 <button id="confirm" disabled>Confirm &amp; view plan</button>
 <div class="flex actions"><button data-go="manifest">View &amp; print</button><button data-go="lab">Try a scenario</button><button data-go="comparison">Compare plans →</button></div><details><summary>How are blankets divided?</summary><p>First aim for 25% of each request, rounded up. Each blanket goes to the shelter with the lowest share covered, then the colder site in a tie. After reaching the target, fill the coldest outstanding request first. Remaining ties follow list order.</p><p>This experimental rule can leave some shelters empty when stock is very low.</p></details>
 </section></div>
@@ -1151,7 +1167,7 @@ WarmLink<b>AI</b></div>
 <p class="muted">Hourly weather from <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. WarmLink rounds the lowest hourly value to whole degrees.</p>
 </dialog>
 
-<footer class="line"><p>Simulation only · Drafts and donations stay in this browser. Volunteer progress lasts for this tab and plan.</p></footer>
+<footer class="line"><p>Drafts and donations stay in this browser. Shared saves go to AWS. Volunteer progress lasts for this tab and plan.</p></footer>
 </div>
 <dialog id="requestDialog" aria-labelledby="requestTitle"><form id="requestForm">
 <div class="tagline">Shelter registration</div><h2 id="requestTitle">Request blankets</h2>
@@ -1166,10 +1182,14 @@ WarmLink<b>AI</b></div>
 <p>Use the sample shelters to practise. Nothing is sent to a shelter or volunteer.</p>
 <h3>1. Check what’s needed</h3><p>Open Shelters to find or edit a request. Use Request blankets to add a new shelter.</p>
 <h3>2. Plan with what you have</h3><p>Record incoming blankets in Donations. In Planner, check each request and overnight low. Choose Why this amount? to see how the split works.</p>
-<h3>3. Review your plan</h3><p>Confirm in Planner to print a copy or assign practice trips in Deliveries. Changing stock or requests resets those trips.</p>
+<h3>3. Review your plan</h3><p>Use Planner to review your split. Confirm for practice to assign volunteers, or use Review &amp; save on the deployed site to share the plan. Changing stock or requests resets those trips.</p>
 <details><summary>What’s under More?</summary><p>Try a scenario changes a temporary copy. Compare plans shows three ways to share stock. Impact tracks planned and simulated deliveries.</p></details>
 <div class="line actions"><button data-go="gifts">Donations</button><button class="hot" data-go="workspace">Planner</button></div></dialog>
 <dialog id="donation" aria-label="Add a donation"><form id="amountForm"><h2>Add a donation</h2><p>Choose a source and quantity to update stock. A new plan replaces any volunteer assignments.</p><label>Donation source<select id="giftTag"><option>Individual</option><option>Community group</option><option>Business</option></select></label><div class="quick"><button type="button" data-qty="5">5</button><button type="button" data-qty="10">10</button><button type="button" data-qty="25">25</button><button type="button" data-qty="60">60</button></div><label>Blankets to add<input id="amount" type="number" min="1" required></label><p id="giftHint" aria-live="polite"></p><div class="line"><button type="button" id="cancel">Cancel</button><button class="hot">Record donation</button></div></form></dialog>
+<dialog id="cloudBox" aria-labelledby="cloudTitle">
+<div class="line"><h2 id="cloudTitle">Shared plans</h2><button id="cloudClose">Close</button></div>
+<p id="cloudMessage" role="status"></p><div id="cloudBody"></div>
+</dialog>
 <script>
 const sum=a=>a.reduce((s,v)=>s+v,0);
 function coldestFirst(rows,supply){
@@ -1259,6 +1279,7 @@ function invalidate(){
  $('impact').hidden=true;
  clearTimeout(recalc);
  revision++;
+ $('cloudNotice').textContent='';
  const rows=readRows(),total=sum(rows.map(r=>r.need)),s=stock.valueAsNumber;
  const valid=Number.isInteger(s)&&s>=0&&s<=10000;
  const demandOK=rows.every(r=>Number.isInteger(r.need)&&r.need>=1&&r.need<=10000);
@@ -1269,7 +1290,7 @@ function invalidate(){
  $('openRequest').disabled=$('add').disabled=rows.length>=30;
  $('donate').disabled=!valid||s>=10000;
  approve.disabled=true;
- approve.textContent='Confirm & view plan';
+ approve.textContent=onStage?'Use for practice only':'Confirm & view plan';
  cards().forEach(c=>{
 
 
@@ -1425,9 +1446,9 @@ async function calculate(e){
  },350);
  job.limit=setTimeout(()=>job.controller.abort(),10000);
  try{
-  const response=await fetch('/plan',{signal:job.controller.signal,method:'POST',headers:{'Content-Type':'application/json'},
+  const response=await fetch(apiPath('plan'),{signal:job.controller.signal,method:'POST',headers:{'Content-Type':'application/json'},
    body:JSON.stringify({stock:s,requests:rows.map(({need,temp})=>({need,temp}))})});
-  if(!response.ok)throw Error('Request failed');
+  if(!response.ok)throw Error('HTTP '+response.status);
   const {allocation}=await response.json();
   if(id!==revision)return;
   if(!Array.isArray(allocation)||allocation.length!==rows.length||
@@ -1439,9 +1460,9 @@ async function calculate(e){
   if(id!==revision)return;
   const problem=job.controller.signal.aborted?'The planner took longer than 10 seconds.':
    error.message==='Invalid allocation'?'The server returned an incomplete plan.':
-   error.message==='Request failed'?'The server could not process these requests.':'The planner could not reach the server.';
+   error.message.startsWith('HTTP ')?'Plan request failed ('+error.message+').' :'The planner could not reach the server.';
   $('status').textContent='Plan unavailable';
-  $('connectionText').textContent=problem+' Check the Python server and retry. Your entries are still here.';
+  $('connectionText').textContent=problem+(onStage?' Check the deployed POST /Prod/plan route.':' Check the Python server and retry.')+' Your entries are still here.';
   $('connection').className='failed';
   $('connection').hidden=false;
   $('retry').hidden=false;
@@ -2003,7 +2024,124 @@ $('weatherUse').onclick=()=>{
  $('forecastBox').close();changed();
 };
 
-// A local demo draft. Only the existing /plan request is sent to the server.
+// Same-origin deployment. A local draft never contacts production.
+const onStage=/^\/Prod(?:\/|$)/.test(location.pathname||'');
+const apiPath=name=>(onStage?'/Prod/':'/')+name;
+const cloudBody=$('cloudBody'),cloudBox=$('cloudBox'),cloudMessage=$('cloudMessage');
+let cloudBusy=false,cloudView=0;
+const hasText=v=>typeof v==='string'&&!!v.trim();
+const validCloudRow=r=>r&&hasText(r.request_id)&&hasText(r.shelter_id)&&hasText(r.shelter_name)&&r.shelter_name.length<=36&&integer(r.need,1,10000)&&integer(r.temp,-50,50);
+const matchesRow=(r,v)=>validCloudRow(r)&&r.shelter_name===v.name&&r.need===v.need&&r.temp===v.temp;
+const rowCaption=r=>r.shelter_name+' · '+r.need+' requested · '+r.temp+' °C';
+function cloudStart(title){
+ $('cloudTitle').textContent=title;cloudBody.replaceChildren();cloudMessage.textContent='';
+ if(!cloudBox.open)cloudBox.showModal();
+ cloudBox.scrollTop=0;
+ return ++cloudView;
+}
+async function sharedAPI(route,payload){
+ if(!onStage)throw Error('Open the deployed site to access shared plans.');
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),15000);
+ try{
+  const options={signal:ctrl.signal,cache:'no-store',redirect:'error'};
+  if(payload)Object.assign(options,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  const res=await fetch(apiPath(route),options);
+  if(!res.ok)throw Error('HTTP '+res.status+' on '+apiPath(route));
+  return await res.json();
+ }finally{clearTimeout(timer)}
+}
+function reviewCloud(){
+ cloudStart('Review your plan');
+ if(!current||!sum(current.allocation)){cloudMessage.textContent='Wait for a valid preview with blankets to allocate.';return}
+ const plan=current,items=cards(),rows=plan.rows;
+ if(plan.confirmedId){cloudMessage.textContent="Already saved · "+plan.confirmedId;cloudBody.append(action("View history",()=>browseCloud("history")));return}
+ const missing=rows.filter((r,i)=>!matchesRow(items[i].cloudRow,r)).length;
+ cloudMessage.textContent=plan.s+' in stock · '+sum(plan.allocation)+' planned. '+(missing?'Save '+missing+' new or updated requests first. Earlier records stay in history.':'All requests are saved. Confirm to add this allocation to shared history.');
+ rows.forEach((r,i)=>cloudBody.append(el('div',r.name+' · '+r.temp+' °C · '+plan.allocation[i]+' of '+r.need+' planned · '+(matchesRow(items[i].cloudRow,r)?'Saved':'New'))));
+ const commit=action(missing?'Save requests':'Confirm to history',async()=>{
+  if(cloudBusy||commit.disabled)return;
+  if(current!==plan){reviewCloud();return}
+  cloudBusy=true;commit.disabled=true;$('cloudClose').disabled=true;
+  try{
+   if(missing){
+    for(const [i,r] of rows.entries()){
+     const c=items[i];
+     if(matchesRow(c.cloudRow,r))continue;
+     cloudMessage.textContent='Saving '+r.name+'…';
+     const shelter_id=c.cloudRow?.shelter_name===r.name?c.cloudRow.shelter_id:makeId('shelter');
+     const {request}=await sharedAPI('requests',{shelter_id,shelter_name:r.name,need:r.need,temp:r.temp});
+     if(!matchesRow(request,r)||request.shelter_id!==shelter_id)throw Error('Unexpected request record.');
+     c.cloudRow=request;saveDraft();
+    }
+    reviewCloud();cloudBox.scrollTop=0;return;
+   }
+   const request_ids=items.map(c=>c.cloudRow.request_id);
+   if(new Set(request_ids).size!==rows.length)throw Error('Duplicate request IDs.');
+   cloudMessage.textContent='Confirming the allocation…';
+   const {confirmation:x}=await sharedAPI('confirm',{stock:plan.s,request_ids});
+   if(!hasText(x?.allocation_id)||x.stock!==plan.s||JSON.stringify(x.allocation)!==JSON.stringify(plan.allocation)||
+     !Array.isArray(x.requests)||x.requests.length!==rows.length||!x.requests.every((r,i)=>r.request_id===request_ids[i]&&r.allocated===plan.allocation[i]))throw Error('The saved result differs from the preview.');
+   plan.confirmedId=x.allocation_id;
+   const msg='Saved to history · '+x.allocation_id;
+   $('cloudNotice').textContent=cloudMessage.textContent=msg;
+   cloudBody.replaceChildren(action('View history',()=>browseCloud('history')));
+  }catch(e){
+   cloudMessage.textContent=e.message+' Check '+(missing?'Saved requests':'Plan history')+' before retrying. A write may have succeeded.';
+   cloudBody.replaceChildren(action(missing?'Saved requests':'Plan history',()=>browseCloud(missing?'requests':'history')));
+  }finally{cloudBusy=false;$('cloudClose').disabled=false}
+ });
+ commit.id='cloudCommit';cloudBody.append(commit);
+}
+async function browseCloud(route){
+ const historyMode=route==='history',token=cloudStart(historyMode?'Plan history':'Saved requests');
+ cloudMessage.textContent='Loading…';
+ try{
+  const data=await sharedAPI(route);
+  if(token!==cloudView)return;
+  const list=data[route];
+  if(!Array.isArray(list))throw Error('Unexpected response.');
+  if(!list.length){cloudMessage.textContent='No saved records yet.';return}
+  if(historyMode){
+   cloudMessage.textContent='Shared snapshots. These plans do not reserve stock or send deliveries.';
+   for(const x of list){
+    if(!hasText(x?.allocation_id)||!Array.isArray(x.allocation)||!x.allocation.every(n=>integer(n,0,10000)))continue;
+    const entry=el('details');
+    entry.append(el('summary',(x.created_at||x.allocation_id)+' · '+sum(x.allocation)+' planned'),el('p','ID '+x.allocation_id+' · Stock '+x.stock),el('p','Allocation · '+x.allocation.join(', ')));
+    if(Array.isArray(x.requests))for(const r of x.requests)if(r)entry.append(el('p',rowCaption(r)+' · '+r.allocated+' planned'));
+    cloudBody.append(entry);
+   }
+   return;
+  }
+  cloudMessage.textContent='Choose one version per shelter. The selected rows replace your local requests in the order listed. Stock stays the same.';
+  const choices=[];
+  for(const r of list.filter(validCloudRow)){
+   const label=el('label'),box=el('input');box.type='checkbox';
+   label.append(box,el('span',rowCaption(r)+' · '+(r.created_at||r.request_id)));cloudBody.append(label);choices.push({box,r});
+  }
+  cloudBody.append(action('Load selected requests',()=>{
+   const rows=choices.filter(x=>x.box.checked).map(x=>x.r);
+   if(!integer(rows.length,1,30)||['shelter_name','request_id','shelter_id'].some(k=>new Set(rows.map(r=>r[k].trim().toLowerCase())).size!==rows.length)){
+    cloudMessage.textContent='Choose 1–30 distinct shelters, one request each.';cloudBox.scrollTop=0;return;
+   }
+   if(!window.confirm('Replace local requests and clear practice delivery assignments?'))return;
+   entries.replaceChildren();serial=0;
+   for(const r of rows){addRow(r.need,r.temp).value=r.shelter_name;cards().at(-1).cloudRow=r}
+   cloudBox.close();changed();
+  }));
+ }catch(e){if(token===cloudView)cloudMessage.textContent='Could not load records. '+e.message}
+}
+if(onStage){
+ $('practiceLabel').textContent='AWS workspace · No deliveries sent';
+ $('sharedPlan').hidden=false;
+ $('cloudReview').onclick=reviewCloud;
+ $('cloudLoad').onclick=()=>browseCloud('requests');
+ $('cloudHistory').onclick=()=>browseCloud('history');
+ $('cloudClose').onclick=()=>cloudBox.close();
+ cloudBox.oncancel=e=>{if(cloudBusy)e.preventDefault()};
+ cloudBox.onclose=()=>{cloudView++};
+}
+
+// Drafts stay local. Shared saves require an explicit action.
 const key='warmLink.demo.v5';
 let savedRaw=null, pendingGift=null;
 const integer=(v,lo,hi)=>Number.isInteger(v)&&v>=lo&&v<=hi;
@@ -2017,7 +2155,7 @@ function storageNote(text,error=false){
  $('storageNote').className=error?'error':'muted';
 }
 function saveDraft(){
- const draft={stock:stock.valueAsNumber,rows:readRows(),log,nights:cards().map(c=>c.querySelectorAll("input")[2].dataset.night||null)};
+ const draft={stock:stock.valueAsNumber,rows:readRows(),links:cards().map(c=>c.cloudRow||null),log,nights:cards().map(c=>c.querySelectorAll("input")[2].dataset.night||null)};
  if(!validDraft(draft)){storageNote('Complete the fields to save this draft.',true);return}
  try{
   if(localStorage.getItem(key)!==savedRaw){
@@ -2039,6 +2177,7 @@ function loadDraft(){
  entries.replaceChildren();serial=0;
  stock.value=d.stock;
  d.rows.forEach(r=>{addRow(r.need,r.temp).value=r.name});
+ if(onStage && Array.isArray(d.links))cards().forEach((c,i)=>{if(validCloudRow(d.links[i]))c.cloudRow=d.links[i]});
  if(Array.isArray(d.nights))cards().forEach((c,i)=>{
   const day=d.nights[i];if(typeof day==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(day))tagForecast(c,day);
  });

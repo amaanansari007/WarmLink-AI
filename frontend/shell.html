@@ -16,7 +16,7 @@ WarmLink<b>AI</b></div>
 <div class="flex tools" id="preferences"><button id="help">How to use</button><button id="zoom" aria-label="Increase text size" aria-pressed="false">A+</button><button id="theme" aria-label="Toggle dark mode" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3A9 9 0 1 0 21 14Z"/></svg></button></div>
 </header>
 <div id="mobileContext"><strong id="sectionLabel"></strong><button type="button" id="summaryToggle" aria-controls="metrics" aria-expanded="false">Show totals</button></div>
-<div id="draftbar"><b>Simulation mode · No deliveries sent</b><span id="storageNote" role="status"></span></div>
+<div id="draftbar"><b id="practiceLabel">Simulation mode · No deliveries sent</b><span id="storageNote" role="status"></span></div>
 <div id="connection" hidden><p role="status" id="connectionText"></p><button id="retry" type="button" hidden>Retry calculation</button></div>
 <div id="readout" hidden role="status"><p id="receipt"></p><button id="dismiss">Dismiss</button></div>
 <section id="home">
@@ -63,13 +63,18 @@ WarmLink<b>AI</b></div>
 <section id="result" class="panel">
 <div class="line"><h2>Proposed delivery</h2><span id="status"></span></div>
 <p id="message" role="status"></p><div id="chart"></div><div id="insight" hidden></div>
+<div id="sharedPlan" hidden>
+<h3>Shared plans</h3>
+<p>Save requests for your team, then confirm this split to keep a record. No deliveries are sent. Use sample names only.</p>
+<div class="flex"><button id="cloudReview">Review &amp; save</button><button id="cloudLoad">Saved requests</button><button id="cloudHistory">Plan history</button></div>
+<p id="cloudNotice" role="status"></p></div>
 <button id="confirm" disabled>Confirm &amp; view plan</button>
 <div class="flex actions"><button data-go="manifest">View &amp; print</button><button data-go="lab">Try a scenario</button><button data-go="comparison">Compare plans →</button></div><details><summary>How are blankets divided?</summary><p>First aim for 25% of each request, rounded up. Each blanket goes to the shelter with the lowest share covered, then the colder site in a tie. After reaching the target, fill the coldest outstanding request first. Remaining ties follow list order.</p><p>This experimental rule can leave some shelters empty when stock is very low.</p></details>
 </section></div>
 <section id="comparison" class="panel" hidden><h2>Which shelters get blankets?</h2><p class="muted">Each plan uses the same stock. A shelter counts as reached with one blanket. Longer bars mean more of its request is covered.</p><details><summary>How do the three plans work?</summary><p>Coldest first fills the coldest shelter first. Proportional gives each shelter roughly the same percentage of its request. WarmLink aims for a quarter of each request first, then gives priority to colder shelters.</p></details><div id="compare"></div><button class="back">← Edit requests</button></section>
 <section id="manifest" class="panel" hidden><div class="line"><h2>Kanpur · Blanket plan</h2><button id="print" disabled>Print or save PDF</button></div><p id="planID"></p><label class="paper">Coordinator alias (optional)<input id="coordinator" maxlength="36" placeholder="Team A"></label><div class="toolsRow"><button id="planCSV" disabled>Export plan · CSV</button><button id="boardLink" data-go="dispatch" hidden>Assign volunteers →</button></div><p id="sheetState"></p><div id="sheet"></div><p class="muted">WarmLink targets 25% per shelter first, then prioritizes colder shelters. Planning exercise · Manual or forecast temperatures · No deliveries dispatched</p><div class="line actions"><button class="back">← Edit requests</button></div></section>
 <!--features-->
-<footer class="line"><p>Simulation only · Drafts and donations stay in this browser. Volunteer progress lasts for this tab and plan.</p></footer>
+<footer class="line"><p>Drafts and donations stay in this browser. Shared saves go to AWS. Volunteer progress lasts for this tab and plan.</p></footer>
 </div>
 <dialog id="requestDialog" aria-labelledby="requestTitle"><form id="requestForm">
 <div class="tagline">Shelter registration</div><h2 id="requestTitle">Request blankets</h2>
@@ -84,10 +89,14 @@ WarmLink<b>AI</b></div>
 <p>Use the sample shelters to practise. Nothing is sent to a shelter or volunteer.</p>
 <h3>1. Check what’s needed</h3><p>Open Shelters to find or edit a request. Use Request blankets to add a new shelter.</p>
 <h3>2. Plan with what you have</h3><p>Record incoming blankets in Donations. In Planner, check each request and overnight low. Choose Why this amount? to see how the split works.</p>
-<h3>3. Review your plan</h3><p>Confirm in Planner to print a copy or assign practice trips in Deliveries. Changing stock or requests resets those trips.</p>
+<h3>3. Review your plan</h3><p>Use Planner to review your split. Confirm for practice to assign volunteers, or use Review &amp; save on the deployed site to share the plan. Changing stock or requests resets those trips.</p>
 <details><summary>What’s under More?</summary><p>Try a scenario changes a temporary copy. Compare plans shows three ways to share stock. Impact tracks planned and simulated deliveries.</p></details>
 <div class="line actions"><button data-go="gifts">Donations</button><button class="hot" data-go="workspace">Planner</button></div></dialog>
 <dialog id="donation" aria-label="Add a donation"><form id="amountForm"><h2>Add a donation</h2><p>Choose a source and quantity to update stock. A new plan replaces any volunteer assignments.</p><label>Donation source<select id="giftTag"><option>Individual</option><option>Community group</option><option>Business</option></select></label><div class="quick"><button type="button" data-qty="5">5</button><button type="button" data-qty="10">10</button><button type="button" data-qty="25">25</button><button type="button" data-qty="60">60</button></div><label>Blankets to add<input id="amount" type="number" min="1" required></label><p id="giftHint" aria-live="polite"></p><div class="line"><button type="button" id="cancel">Cancel</button><button class="hot">Record donation</button></div></form></dialog>
+<dialog id="cloudBox" aria-labelledby="cloudTitle">
+<div class="line"><h2 id="cloudTitle">Shared plans</h2><button id="cloudClose">Close</button></div>
+<p id="cloudMessage" role="status"></p><div id="cloudBody"></div>
+</dialog>
 <script>
 /*JS*/
 </script></body></html>

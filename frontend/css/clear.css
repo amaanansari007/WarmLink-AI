@@ -218,3 +218,14 @@
 @media (prefers-reduced-motion:reduce){
  *,*::before,*::after,dialog::backdrop{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+#sharedPlan{border-block:1px solid var(--line);margin:22px 0;padding:18px 0}
+#sharedPlan p,#cloudBox p{line-height:1.5;margin:12px 0}
+#sharedPlan .flex,#cloudBox .flex{display:flex;flex-wrap:wrap;gap:12px}
+#cloudReview,#cloudCommit{background:var(--ink);color:var(--panel)}
+#cloudBox{width:min(92vw,680px);max-height:88dvh;overflow:auto;overflow-wrap:anywhere}
+#cloudBody>div,#cloudBody>details,#cloudBody>label{padding:16px 0;border-top:1px solid var(--line);margin:0}
+#cloudBody>label{display:flex;align-items:center;gap:14px;cursor:pointer}
+#cloudBody input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:var(--blue);min-height:0}
+#cloudBody button{min-height:48px}
+@media(max-width:540px){#sharedPlan button,#cloudBody button{width:100%}}
+@media print{#cloudBox{display:none!important}}
