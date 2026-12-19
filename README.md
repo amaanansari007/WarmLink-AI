@@ -1,4 +1,5 @@
 # WarmLink AI
+[![Live Demo](https://img.shields.io/badge/Launch-WarmLink%20AI-FF6B35?style=for-the-badge&logo=amazonwebservices&logoColor=white)](https://vkldit5kia.execute-api.ap-southeast-2.amazonaws.com/Prod/)
 
 **Which shelters can we reach with 100 blankets when 160 are requested?** WarmLink compares distribution strategies for a winter relief coordinator in Kanpur. It shows the trade-off between covering the coldest shelters first and giving each shelter an initial share. A coordinator can test a donation, inspect remaining shortages and save a plan for review.
 
