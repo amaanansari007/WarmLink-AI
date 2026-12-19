@@ -5,6 +5,31 @@
 
 This is a simulation with fictional shelters. Saving a snapshot does not reserve inventory, contact volunteers or dispatch supplies.
 
+## WarmLink in action
+
+![WarmLink overview showing 100 blankets available, 160 requested and 62.5% coverage](docs/screenshots/overview.png)
+
+With 100 blankets, filling the coldest shelters first leaves Shelter C with zero. WarmLink gives C eight blankets while A receives 79 and B receives 13. Both plans leave a shortage of 60.
+
+<details>
+<summary><strong>See shelter needs, the planner and the comparison</strong></summary>
+
+### Shelter needs
+
+![Shelter cards showing shortages of 1, 37 and 22 blankets](docs/screenshots/shelters.png)
+
+### Planner
+
+![The planner pairs each shelter’s request and overnight low with the proposed allocation](docs/screenshots/planner.png)
+
+### Allocation comparison
+
+![Coldest-first reaches two shelters. Proportional and WarmLink both reach all three with different quantities](docs/screenshots/comparison.png)
+
+</details>
+
+*Screenshots captured locally with fictional requests using the Python allocation engine.*
+
 ## Run a complete local demo
 
 Use Python 3.12 in the repository root. An isolated virtual environment is recommended.
