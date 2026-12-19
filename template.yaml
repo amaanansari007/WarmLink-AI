@@ -13,6 +13,14 @@ Resources:
       Policies:
         - DynamoDBCrudPolicy:
             TableName: !Ref WarmLinkTable
+        - Statement:
+            - Sid: InvokeNovaLiteAPAC
+              Effect: Allow
+              Action:
+                - bedrock:InvokeModel
+              Resource:
+                - !Sub "arn:${AWS::Partition}:bedrock:*:${AWS::AccountId}:inference-profile/apac.amazon.nova-lite-v1:0"
+                - !Sub "arn:${AWS::Partition}:bedrock:*::foundation-model/amazon.nova-lite-v1"
       Events:
         Home:
           Type: Api
@@ -23,6 +31,11 @@ Resources:
           Type: Api
           Properties:
             Path: /plan
+            Method: post
+        Insights:
+          Type: Api
+          Properties:
+            Path: /insights
             Method: post
         SaveRequest:
           Type: Api

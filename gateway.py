@@ -2,6 +2,10 @@ from decimal import Decimal
 import json
 from pathlib import Path
 
+from insights_service import (
+    generate_insights,
+    validate_insights_input,
+)
 from lambda_function import lambda_handler, plan
 from storage import (
     save_request,
@@ -76,6 +80,18 @@ def handler(event, context):
 
         if path == "/plan":
             return response(200, lambda_handler(data, context))
+
+        if path == "/insights":
+            try:
+                validate_insights_input(data)
+            except (ValueError, TypeError, KeyError):
+                return response(400, {"error": "Invalid insights request"})
+
+            try:
+                result = generate_insights(data)
+                return response(200, result)
+            except Exception:
+                return response(503, {"error": "Insights unavailable"})
 
         if path == "/requests":
             shelter_id = data.get("shelter_id")
