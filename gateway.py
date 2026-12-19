@@ -1,5 +1,6 @@
 from decimal import Decimal
 import json
+import os
 from pathlib import Path
 
 from insights_service import (
@@ -87,6 +88,8 @@ def handler(event, context):
             except (ValueError, TypeError, KeyError):
                 return response(400, {"error": "Invalid insights request"})
 
+            if os.environ.get("ENABLE_PAID_INSIGHTS", "false") != "true":
+                return response(503, {"error": "Insights disabled"})
             try:
                 result = generate_insights(data)
                 return response(200, result)
@@ -180,3 +183,5 @@ def handler(event, context):
 
     except Exception:
         return response(500, {"error": "Internal server error"})
+
+    return response(404, {"error": "Unknown endpoint"})

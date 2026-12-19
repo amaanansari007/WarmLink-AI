@@ -1,27 +1,80 @@
-# WarmLink AI | Winter blanket planner
+# WarmLink AI
 
-Three fictional Kanpur shelters need 160 blankets. With only 100 available, how can a coordinator keep smaller shelters from being skipped?
+**Which shelters can we reach with 100 blankets when 160 are requested?** WarmLink compares distribution strategies for a winter relief coordinator in Kanpur. It shows the trade-off between covering the coldest shelters first and giving each shelter an initial share. A coordinator can test a donation, inspect remaining shortages and save a plan for review.
 
-## Local run
+This is a simulation with fictional shelters. Saving a snapshot does not reserve inventory, contact volunteers or dispatch supplies.
 
-Open this folder in VS Code. In Terminal > New Terminal run `python -m unittest -v`, then `python app.py`. On Windows try `py` instead of `python` if needed. Python 3.10+ recommended. No pip packages required. Visit http://127.0.0.1:8000/ and use Ctrl+C to stop.
+## Run a complete local demo
 
-## Rehearse
+Use Python 3.12 in the repository root. An isolated virtual environment is recommended.
 
-1. The 100 blanket example gives 79, 13 and 8. First target one quarter of each request rounded up (20, 13, 8). The remaining 59 go to A because it is coldest. With very low stock the target cannot be guaranteed.
-2. Change B to 1 degree and recalculate. B now gets 50, A gets 42, C gets 8.
-3. Change stock to 160 and recalculate. All demand is met. Confirmation is visual only. Editing clears it.
+```sh
+python -m pip install -r requirements.txt
+python frontend/build.py
+python -m unittest -q
+python dev.py --mock
+```
 
-## Run with AWS SAM CLI locally
+Open [Planner](http://127.0.0.1:8021/Prod/#workspace). Keep the terminal open. Stop with Ctrl+C. If the port is busy, add `--port 8022` and open the printed address.
 
-With SAM CLI installed and Docker running, run `sam validate --lint` then `sam local start-api` from this folder. Use http://127.0.0.1:3000/ instead of port 8000. The first run may need to download a runtime image. Show the SAM terminal invoking gateway.handler next to the changed browser result in the video. The template routes GET / and POST /plan to the Python Lambda adapter gateway.py. No cloud deployment required for this path.
+This runs the frontend, HTTP handler, Python planner and insights validators together. It substitutes an in-memory table for DynamoDB and a deterministic sample response for Bedrock. Mock records clear on server restart. No AWS credentials are needed. Check forecast optionally contacts Open-Meteo. Manual temperatures work offline.
 
-Alternative if Docker is unavailable and you have an authorized AWS account with billing limits checked: create a Python 3.12 Lambda function using the default lambda_function.lambda_handler. Replace the editor contents with lambda_function.py, deploy the code, and test with event.json. Show the returned allocation in the demo. This tests the planner in AWS separately. The local browser still uses the local server. Remove unused resources afterward.
+For the basic local planner run `python dev.py` and open [Overview](http://127.0.0.1:8000/). Shared controls require the /Prod/ path. Use the mock command above to see them locally.
 
-## Team work before submitting
+## Reproduce the result
 
-- Frontend: add a comparison against a coldest-first baseline and show how many shelters receive zero under each policy. For the original case the baseline is 80, 20, 0.
-- Backend: add a configurable minimum share and tests for ties and tiny stock. Keep the API and explanation consistent.
-- Both: review and understand the starter, record actual contributions and tests, show AWS running and credit tools. Disclose ChatGPT/Codex assistance for starter code, UI, tests and documentation. Add credits for any further sources.
+| Shelter | Low | Request | Initial target | Coldest first | WarmLink | Still needed |
+|---|---:|---:|---:|---:|---:|---:|
+| A | 3 °C | 80 | 20 | 80 | 79 | 1 |
+| B | 6 °C | 50 | 13 | 20 | 13 | 37 |
+| C | 8 °C | 30 | 8 | 0 | 8 | 22 |
+| **Total** | | **160** | **41** | **100** | **100** | **60** |
 
-This is a rule-based simulation using synthetic data, manual temperatures and an illustrative 25% target. No trained model, live weather, persistence, authentication or real dispatch. Use demo inputs only.
+1. The planner gives one blanket at a time to the least-covered eligible request until each reaches 25%, rounded up, or stock runs out. A colder temperature breaks coverage ties, followed by input order.
+2. Remaining stock goes to the coldest sites first, capped at demand. In this example A receives the remaining 59 blankets.
+3. Both strategies cover 62.5% of demand. WarmLink reaches three shelters instead of two, while the coldest shelter receives one fewer blanket. Reached means at least one blanket. Fully covered means all requested blankets.
+
+Under **Explore this plan**, try 20 extra blankets. The split becomes 80, 32, 8. The original plan stays unchanged. Use **Review & confirm plan** to save requests, then explicitly confirm and inspect history. **Preview delivery** simulates volunteer assignments separately.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    UI[Browser] -->|Optional Kanpur forecast| WX[Open-Meteo]
+    UI -->|Same origin /Prod/| API[API Gateway]
+    API --> L[Python Lambda]
+    L -->|Calculate| P[Allocation rules]
+    L -->|Requests and history| D[(DynamoDB)]
+    L -->|Optional explanation| B[Bedrock Nova Lite]
+```
+
+The browser rounds the Kanpur overnight low to whole degrees Celsius only when requested. This city estimate covers 18:00 to 06:00 IST and may differ from site conditions. Browser storage holds draft and donation data. Simulated delivery progress is scoped to the tab. Shared snapshots contain saved request details and calculated allocations.
+
+| Method and route under /Prod | Purpose |
+|---|---|
+| GET / | Serve the compiled page |
+| POST /plan | Preview an allocation without writing records |
+| POST /requests | Save one request version |
+| GET /requests | List saved requests |
+| POST /confirm | Recalculate from selected saved IDs and store a snapshot |
+| GET /history | Read confirmed snapshots |
+| POST /insights | Explain a recomputed plan with qualitative risk labels when enabled |
+
+## Verification
+
+- `python -m unittest -v` runs the Python suite, including the default-off inference guard.
+- `python frontend/tests/compare.py` requires Node.js and compares the browser planner with Python over 256 cases.
+- Optional browser tests use `python -m pip install playwright`, then `python -m playwright install chromium` and `python check_flow.py`. Tests start their own mock server and simulate the forecast and a service failure.
+- Use `sam validate --lint` and `sam build` before considering deployment. Inspect the change set with the stack owner, especially table replacement and role changes.
+
+## Deployment boundaries
+
+The SAM template targets the Sydney configuration with the APAC Nova Lite profile. Paid inference defaults to disabled. A disabled or unavailable service returns HTTP 503 and the planner remains usable. The mock runner enables only its local substitute.
+
+**Do not expose real data or enable paid inference on an unrestricted endpoint.** The template does not define user authentication or per-team data access. Add access control, request limits and cost monitoring before enabling EnablePaidInsights. Verify the model profile, destination regions, permissions and account authorization with the stack owner. Use synthetic data only. Risk labels are illustrative, and schema checks cannot guarantee accuracy. Long responses may exceed the 1,200-token output limit. Test larger lists before a live demo.
+
+See [frontend notes](frontend/README.md), [insights contract](frontend/ASSISTANT.md) and [presentation guide](DEMO.md).
+
+## Credits
+
+Weather data from [Open-Meteo](https://open-meteo.com/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). WarmLink selects the overnight minimum and rounds it. ChatGPT and Codex assisted with implementation, UI iteration, testing and documentation.

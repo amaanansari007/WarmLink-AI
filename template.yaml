@@ -1,4 +1,12 @@
 Transform: AWS::Serverless-2016-10-31
+Parameters:
+  EnablePaidInsights:
+    Type: String
+    Default: 'false'
+    AllowedValues: ['true', 'false']
+    Description: Enable only after access controls and cost limits are in place.
+Conditions:
+  AllowPaidInference: !Equals [!Ref EnablePaidInsights, 'true']
 Resources:
   Planner:
     Type: AWS::Serverless::Function
@@ -9,18 +17,24 @@ Resources:
       Handler: gateway.handler
       Environment:
         Variables:
+          ENABLE_PAID_INSIGHTS: !Ref EnablePaidInsights
           TABLE_NAME: !Ref WarmLinkTable
       Policies:
         - DynamoDBCrudPolicy:
             TableName: !Ref WarmLinkTable
         - Statement:
             - Sid: InvokeNovaLiteAPAC
-              Effect: Allow
+              Effect: !If [AllowPaidInference, Allow, Deny]
               Action:
                 - bedrock:InvokeModel
               Resource:
-                - !Sub "arn:${AWS::Partition}:bedrock:*:${AWS::AccountId}:inference-profile/apac.amazon.nova-lite-v1:0"
-                - !Sub "arn:${AWS::Partition}:bedrock:*::foundation-model/amazon.nova-lite-v1"
+                - !Sub "arn:${AWS::Partition}:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/apac.amazon.nova-lite-v1:0"
+                - !Sub "arn:${AWS::Partition}:bedrock:ap-northeast-1::foundation-model/amazon.nova-lite-v1:0"
+                - !Sub "arn:${AWS::Partition}:bedrock:ap-northeast-2::foundation-model/amazon.nova-lite-v1:0"
+                - !Sub "arn:${AWS::Partition}:bedrock:ap-northeast-3::foundation-model/amazon.nova-lite-v1:0"
+                - !Sub "arn:${AWS::Partition}:bedrock:ap-south-1::foundation-model/amazon.nova-lite-v1:0"
+                - !Sub "arn:${AWS::Partition}:bedrock:ap-southeast-1::foundation-model/amazon.nova-lite-v1:0"
+                - !Sub "arn:${AWS::Partition}:bedrock:ap-southeast-2::foundation-model/amazon.nova-lite-v1:0"
       Events:
         Home:
           Type: Api

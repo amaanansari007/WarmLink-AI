@@ -92,6 +92,21 @@ class TestGateway(unittest.TestCase):
         response = handler({"httpMethod": "DELETE"}, None)
         self.assertEqual(response["statusCode"], 405)
 
+    @patch.dict("os.environ", clear=True)
+    @patch("gateway.generate_insights")
+    def test_insights_disabled_by_default(self, model):
+        data = {"stock": 5, "requests": [
+            {"id":"shelter-1", "name":"A", "temp":3, "need":8}
+        ]}
+        event = {"httpMethod":"POST", "path":"/insights", "body":json.dumps(data)}
+        self.assertEqual(handler(event, None)["statusCode"], 503)
+        model.assert_not_called()
+
+    def test_unknown_post(self):
+        event = {"httpMethod":"POST", "path":"/unknown", "body":"{}"}
+        self.assertEqual(handler(event, None)["statusCode"], 404)
+
+    @patch.dict("os.environ", ENABLE_PAID_INSIGHTS="true")
     @patch("gateway.generate_insights")
     def test_insights_success(self, mock_insights):
         mock_insights.return_value = {
@@ -132,6 +147,7 @@ class TestGateway(unittest.TestCase):
             mock_insights.return_value,
         )
 
+    @patch.dict("os.environ", ENABLE_PAID_INSIGHTS="true")
     @patch("gateway.generate_insights")
     def test_insights_bedrock_failure(self, mock_insights):
         mock_insights.side_effect = RuntimeError("Bedrock unavailable")

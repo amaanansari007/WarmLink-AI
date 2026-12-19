@@ -1,11 +1,18 @@
 
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 
 from gateway import handler
 
 
 class App(BaseHTTPRequestHandler):
+    timeout = 10
+
+    def parse_request(self):
+        if not super().parse_request():
+            return False
+        self.path = self.path.split("?", 1)[0]
+        return True
 
     def reply(self, result):
         body = result["body"].encode("utf-8")
@@ -30,7 +37,7 @@ class App(BaseHTTPRequestHandler):
         try:
             size = int(self.headers.get("Content-Length", "0"))
 
-            if not 0 < size <= 8192:
+            if not 0 < size <= 32768:
                 raise ValueError("Invalid request size.")
 
             raw_body = self.rfile.read(size).decode("utf-8")
@@ -52,5 +59,7 @@ class App(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
+    import os
+    os.environ["ENABLE_PAID_INSIGHTS"] = "false"
     print("Open http://127.0.0.1:8000/ - Ctrl+C to quit")
-    HTTPServer(("127.0.0.1", 8000), App).serve_forever()
+    ThreadingHTTPServer(("127.0.0.1", 8000), App).serve_forever()
