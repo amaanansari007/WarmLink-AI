@@ -1,7 +1,14 @@
-import unittest, json
+import unittest
+import json
+from unittest.mock import patch
+
 from lambda_function import plan
 from gateway import handler
-from unittest.mock import patch
+from insights_service import (
+    generate_insights,
+    validate_insights_input,
+    validate_model_result,
+)
 
 class TestPlan(unittest.TestCase):
     def setUp(self):
@@ -85,6 +92,94 @@ class TestGateway(unittest.TestCase):
         response = handler({"httpMethod": "DELETE"}, None)
         self.assertEqual(response["statusCode"], 405)
 
+    @patch("gateway.generate_insights")
+    def test_insights_success(self, mock_insights):
+        mock_insights.return_value = {
+            "summary": "Some demand remains unmet.",
+            "overall_risk": "MEDIUM",
+            "shelter_insights": [
+                {
+                    "id": "shelter-1",
+                    "risk_level": "LOW",
+                    "risk_factors": [],
+                    "explanation": "Most demand is covered.",
+                }
+            ],
+            "allocation_explanation": "Colder shelters are prioritized.",
+        }
+
+        event = {
+            "httpMethod": "POST",
+            "path": "/insights",
+            "body": json.dumps({
+                "stock": 100,
+                "requests": [
+                    {
+                        "id": "shelter-1",
+                        "name": "Shelter A",
+                        "need": 80,
+                        "temp": 3,
+                    }
+                ],
+            }),
+        }
+
+        response = handler(event, None)
+
+        self.assertEqual(response["statusCode"], 200)
+        self.assertEqual(
+            json.loads(response["body"]),
+            mock_insights.return_value,
+        )
+
+    @patch("gateway.generate_insights")
+    def test_insights_bedrock_failure(self, mock_insights):
+        mock_insights.side_effect = RuntimeError("Bedrock unavailable")
+
+        event = {
+            "httpMethod": "POST",
+            "path": "/insights",
+            "body": json.dumps({
+                "stock": 100,
+                "requests": [
+                    {
+                        "id": "shelter-1",
+                        "name": "Shelter A",
+                        "need": 80,
+                        "temp": 3,
+                    }
+                ],
+            }),
+        }
+
+        response = handler(event, None)
+
+        self.assertEqual(response["statusCode"], 503)
+        self.assertEqual(
+            json.loads(response["body"]),
+            {"error": "Insights unavailable"},
+        )
+
+    def test_insights_invalid_input(self):
+        event = {
+            "httpMethod": "POST",
+            "path": "/insights",
+            "body": json.dumps({
+                "stock": -10,
+                "requests": [
+                    {
+                        "id": "shelter-1",
+                        "name": "Shelter A",
+                        "need": 80,
+                        "temp": 3,
+                    }
+                ],
+            }),
+        }
+
+        response = handler(event, None)
+
+        self.assertEqual(response["statusCode"], 400)
 
 class TestPersistenceRoutes(unittest.TestCase):
 
@@ -208,3 +303,207 @@ class TestPersistenceRoutes(unittest.TestCase):
 
         self.assertEqual(result["statusCode"], 500)
 
+class TestInsightsValidation(unittest.TestCase):
+
+    def setUp(self):
+        self.data = {
+            "stock": 100,
+            "requests": [
+                {
+                    "id": "shelter-1",
+                    "name": "Shelter A",
+                    "need": 80,
+                    "temp": 3,
+                },
+                {
+                    "id": "shelter-2",
+                    "name": "Shelter B",
+                    "need": 50,
+                    "temp": 6,
+                },
+            ],
+        }
+
+        self.valid_result = {
+            "summary": "The plan covers the two shelters.",
+            "overall_risk": "MEDIUM",
+            "shelter_insights": [
+                {
+                    "id": "shelter-1",
+                    "risk_level": "LOW",
+                    "risk_factors": [],
+                    "explanation": "Most of the requested blankets are covered.",
+                },
+                {
+                    "id": "shelter-2",
+                    "risk_level": "HIGH",
+                    "risk_factors": ["Unmet blanket demand"],
+                    "explanation": "Some requested blankets remain unallocated.",
+                },
+            ],
+            "allocation_explanation": "The planner prioritizes coverage and colder shelters.",
+        }
+
+    def test_valid_input_and_allocation(self):
+        requests, allocations = validate_insights_input(self.data)
+
+        self.assertEqual(len(requests), 2)
+        self.assertEqual(allocations, plan(100, [
+            {"need": 80, "temp": 3},
+            {"need": 50, "temp": 6},
+        ]))
+
+    def test_duplicate_ids_rejected(self):
+        data = {
+            **self.data,
+            "requests": [
+                self.data["requests"][0],
+                {**self.data["requests"][1], "id": "shelter-1"},
+            ],
+        }
+
+        with self.assertRaises(ValueError):
+            validate_insights_input(data)
+
+    def test_extra_request_fields_rejected(self):
+        data = {
+            **self.data,
+            "requests": [
+                {**self.data["requests"][0], "allocation": 80},
+                self.data["requests"][1],
+            ],
+        }
+
+        with self.assertRaises(ValueError):
+            validate_insights_input(data)
+
+    def test_valid_model_result(self):
+        result = validate_model_result(
+            self.valid_result,
+            self.data["requests"],
+        )
+
+        self.assertEqual(result["overall_risk"], "MEDIUM")
+
+    def test_reversed_shelter_order_is_valid(self):
+        result = {
+            **self.valid_result,
+            "shelter_insights": list(
+                reversed(self.valid_result["shelter_insights"])
+            ),
+        }
+
+        validate_model_result(result, self.data["requests"])
+
+    def test_duplicate_model_ids_rejected(self):
+        result = {
+            **self.valid_result,
+            "shelter_insights": [
+                self.valid_result["shelter_insights"][0],
+                {
+                    **self.valid_result["shelter_insights"][1],
+                    "id": "shelter-1",
+                },
+            ],
+        }
+
+        with self.assertRaises(ValueError):
+            validate_model_result(result, self.data["requests"])
+
+    def test_missing_model_id_rejected(self):
+        result = {
+            **self.valid_result,
+            "shelter_insights": self.valid_result["shelter_insights"][:1],
+        }
+
+        with self.assertRaises(ValueError):
+            validate_model_result(result, self.data["requests"])
+
+    def test_invalid_risk_level_rejected(self):
+        result = {
+            **self.valid_result,
+            "overall_risk": "CRITICAL",
+        }
+
+        with self.assertRaises(ValueError):
+            validate_model_result(result, self.data["requests"])
+
+class TestInsightsService(unittest.TestCase):
+
+    def test_generate_insights_with_mocked_bedrock(self):
+        class FakeBedrock:
+            def __init__(self):
+                self.call_args = None
+
+            def converse(self, **kwargs):
+                self.call_args = kwargs
+
+                return {
+                    "output": {
+                        "message": {
+                            "content": [{
+                                "text": json.dumps({
+                                    "summary": "Some blanket demand remains unmet.",
+                                    "overall_risk": "MEDIUM",
+                                    "shelter_insights": [
+                                        {
+                                            "id": "shelter-1",
+                                            "risk_level": "LOW",
+                                            "risk_factors": [],
+                                            "explanation": "Most of the demand is covered.",
+                                        },
+                                        {
+                                            "id": "shelter-2",
+                                            "risk_level": "HIGH",
+                                            "risk_factors": ["Unmet blanket demand"],
+                                            "explanation": "Some requested blankets remain unallocated.",
+                                        },
+                                    ],
+                                    "allocation_explanation": "The planner prioritizes coverage and colder shelters.",
+                                })
+                            }]
+                        }
+                    }
+                }
+
+        fake_bedrock = FakeBedrock()
+
+        data = {
+            "stock": 100,
+            "requests": [
+                {
+                    "id": "shelter-1",
+                    "name": "Shelter A",
+                    "need": 80,
+                    "temp": 3,
+                },
+                {
+                    "id": "shelter-2",
+                    "name": "Shelter B",
+                    "need": 50,
+                    "temp": 6,
+                },
+            ],
+        }
+
+        result = generate_insights(data, fake_bedrock)
+
+        self.assertEqual(result["overall_risk"], "MEDIUM")
+        self.assertEqual(len(result["shelter_insights"]), 2)
+
+        sent_data = json.loads(
+            fake_bedrock.call_args["messages"][0]["content"][0]["text"]
+        )
+
+        self.assertEqual(
+            sent_data["shelters"][0]["allocated"],
+            plan(100, [
+                {"need": 80, "temp": 3},
+                {"need": 50, "temp": 6},
+            ])[0],
+        )
+
+        self.assertEqual(
+            fake_bedrock.call_args["inferenceConfig"]["maxTokens"],
+            1200,
+        )
