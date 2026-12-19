@@ -253,3 +253,12 @@
 #coachReply{overflow-wrap:anywhere}
 #coachReply strong{display:block;margin-top:1.2rem}
 #coachSend:not([hidden]){margin:0.5rem 0}
+
+/* Print captures the first transparent frame when screen animations switch. */
+@media print{
+ #manifest,#manifest *{animation:none!important;transition:none!important}
+ #manifest{opacity:1!important;transform:none!important;color:#111;background:white}
+ #manifest #sheet{overflow:visible}
+ #manifest td,#manifest th{overflow-wrap:anywhere;color:#111}
+ #manifest .paper:has(input:placeholder-shown){display:none}
+}
