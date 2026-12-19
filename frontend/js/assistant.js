@@ -1,5 +1,3 @@
-// Enable only after the protected same-origin /assist route is deployed.
-const assistantEnabled=false;
 (()=>{
  const box=$('coach'),facts=$('coachFacts'),qty=$('coachQty'),pick=$('coachRow');
  const modes=['explainSplit','showGaps','extraStock'];
@@ -37,8 +35,9 @@ const assistantEnabled=false;
   }
  }
  $('askPlan').onclick=()=>{
-  snapshot=current;cancel();$('coachAI').hidden=!(onStage&&assistantEnabled&&snapshot);
-  $('coachQuestion').value='';
+  snapshot=current;cancel();
+  $('coachSend').hidden=!onStage||!snapshot;
+  if(onStage)$('riskHint').textContent='Assess the current plan, excluding any trial blankets. Use sample names. Check AI suggestions against the numbers.';
   if(!snapshot){$('coachTotals').textContent='Wait for a valid plan, then reopen this window.';facts.replaceChildren();
    for(const id of ['coachOptions','coachPick','coachSupply'])$(id).hidden=true;
   }else{
@@ -52,24 +51,42 @@ const assistantEnabled=false;
  };
  modes.forEach(id=>$(id).onclick=()=>render(id));
  pick.onchange=()=>render(modes[0]);qty.oninput=()=>render(modes[2]);
- $('coachClose').onclick=()=>box.close();box.onclose=cancel;
- $('coachAI').onsubmit=async e=>{
-  e.preventDefault();
-  const question=$('coachQuestion').value.trim(),reply=$('coachReply');
-  if(!assistantEnabled||!onStage||flight||$('coachSend').disabled)return;
-  if(!question||question.length>300){reply.textContent='Enter a question of up to 300 characters.';return}
-  if(!snapshot||snapshot!==current){reply.textContent='The plan changed. Reopen the assistant.';return}
-  const controller=new AbortController();flight=controller;
-  const timeout=setTimeout(()=>controller.abort(),20000);
-  $('coachSend').disabled=true;reply.textContent='Preparing an explanation…';
+ $('coachClose').onclick=()=>box.close();
+ box.onclose=cancel;
+ $('coachSend').onclick=async()=>{
+  if(!onStage||flight||!snapshot)return;
+  const reply=$('coachReply'),button=$('coachSend');
+  if(snapshot!==current){reply.textContent='Plan changed. Reopen the assistant.';return}
+  const requests=snapshot.rows.map(({name,need,temp},i)=>({id:'shelter-'+(i+1),name,need,temp}));
+  const job=new AbortController();
+  flight=job;button.disabled=true;reply.textContent='Assessing the current plan…';
+  const timer=setTimeout(()=>job.abort(),20000);
   try{
-   const payload={question,view:mode,stock:snapshot.s,requests:snapshot.rows.map(({need,temp})=>({need,temp})),shelter:mode===modes[0]?Number(pick.value)+1:null,extra};
-   const res=await fetch(apiPath('assist'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:controller.signal,redirect:'error'});
-   if(!res.ok)throw Error('Unavailable');
+   const res=await fetch(apiPath('insights'),{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({stock:snapshot.s,requests}),signal:job.signal,redirect:'error'});
+   if(!res.ok)throw Error();
    const data=await res.json();
-   if(!hasText(data.answer)||data.answer.length>2000)throw Error('Invalid answer');
-   if(flight===controller)reply.textContent=snapshot===current?'AI explanation · Check figures against the plan above.\n'+data.answer:'Plan changed. Reopen the assistant.';
-  }catch{if(flight===controller)reply.textContent='AI unavailable. The local calculations above are still available.'}
-  finally{clearTimeout(timeout);if(flight===controller){flight=null;$('coachSend').disabled=false}}
+   if(flight!==job)return;
+   if(current!==snapshot){reply.textContent='Plan changed. Reopen the assistant.';return}
+   const risk=x=>['LOW','MEDIUM','HIGH'].includes(x);
+   const items=data.shelter_insights;
+   if(!risk(data.overall_risk)||!hasText(data.summary)||!hasText(data.allocation_explanation)||
+      !Array.isArray(items)||items.length!==requests.length)throw Error();
+   const byId=new Map(items.map(x=>[x.id,x]));
+   const output=[el('strong','Overall risk · '+data.overall_risk),el('p',data.summary)];
+   for(const row of requests){
+    const x=byId.get(row.id);
+    if(!x||!risk(x.risk_level)||!Array.isArray(x.risk_factors)||!x.risk_factors.every(hasText)||!hasText(x.explanation))throw Error();
+    output.push(el('strong',row.name+' · '+x.risk_level));
+    if(x.risk_factors.length)output.push(el('div',x.risk_factors.join(' · ')));
+    output.push(el('p',x.explanation));
+   }
+   reply.replaceChildren(...output,el('strong','How blankets were allocated'),el('p',data.allocation_explanation));
+  }catch{
+   if(flight===job)reply.textContent='AI insights unavailable. Your plan is unchanged. You can still explore the figures above.';
+  }finally{
+   clearTimeout(timer);
+   if(flight===job){flight=null;button.disabled=false}
+  }
  };
 })();

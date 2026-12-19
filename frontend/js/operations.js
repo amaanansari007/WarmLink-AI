@@ -22,17 +22,17 @@ function restoreBatch(){
   else{batch=null;sessionStorage.removeItem('wl.batch')}
  }catch{if(batch?.snapshot!==signature)batch=null}
  if(batch){
-  approve.disabled=true;approve.textContent='Plan confirmed ✓';
-  $('status').textContent='Confirmed';
-  $('sheetState').textContent=$('sheetState').textContent.replace('Preview','Confirmed plan');
+  approve.disabled=true;approve.textContent='Delivery preview ready ✓';
+  $('status').textContent=current?.confirmedId?'Saved to AWS':'Local preview';
+  $('sheetState').textContent=$('sheetState').textContent.replace('Preview','Confirmed locally · Simulated deliveries');
  }
  refreshJobs();
 }
 function refreshJobs(){
  const box=$('jobs');box.replaceChildren();
- $('planID').textContent=batch?batch.id+' · '+batch.date:'Draft · Confirm to issue a plan ID';
+ $('planID').textContent=batch?batch.id+' · '+batch.date:'Draft · Preview delivery creates a local ID';
  $('boardLink').hidden=!batch;
- if(!batch){box.textContent='Confirm a plan in Smart planner to create delivery assignments.';return}
+ if(!batch){box.textContent='Choose Preview delivery in Planner to simulate assignments.';return}
  const done=batch.jobs.filter(j=>j.step===4).length;
  box.append(el('h3',batch.id+' · '+done+' of '+batch.jobs.length+' delivered'));
  batch.jobs.forEach((j,i)=>{

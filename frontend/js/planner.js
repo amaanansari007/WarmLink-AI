@@ -42,8 +42,8 @@ function invalidate(){
  $('coverage').textContent=valid&&demandOK?(Math.floor(1000*Math.min(s,total)/total)/10)+'%':'—';
  $('openRequest').disabled=$('add').disabled=rows.length>=30;
  $('donate').disabled=!valid||s>=10000;
- approve.disabled=true;
- approve.textContent=onStage?'Use for practice only':'Confirm & view plan';
+ approve.disabled=true;$('cloudReview').disabled=true;$('cloudReview').textContent='Review & confirm plan';
+ approve.textContent='Preview delivery';
  cards().forEach(c=>{
 
 
@@ -171,7 +171,7 @@ function showPlan(rows,s,allocation){
   (biggest.gap?'Largest remaining gap · '+biggest.name+' needs '+biggest.gap+' more.':'All requests are covered.');
  compareInto($('compare'),rows,s,allocation);
  notice(given+' allocated · '+(total-given)+' still needed · '+(s-given)+' in reserve');
- approve.disabled=given===0;
+ approve.disabled=given===0;$('cloudReview').disabled=given===0;
  current={rows,s,allocation};
  restoreBatch();$('planCSV').disabled=false;
  if(view==='directory')directory();
@@ -241,9 +241,9 @@ $('amountForm').onsubmit=e=>{
 approve.onclick=()=>{
  if(!current||approve.disabled)return;newBatch();
  approve.disabled=true;
- approve.textContent='Plan confirmed ✓';
- $('status').textContent='Confirmed';
- $('sheetState').textContent=$('sheetState').textContent.replace('Preview','Confirmed plan');
+ approve.textContent='Delivery preview ready ✓';
+ $('status').textContent=current?.confirmedId?'Saved to AWS':'Local preview';
+ $('sheetState').textContent=$('sheetState').textContent.replace('Preview','Confirmed locally · Simulated deliveries');
  page('manifest');
 };
 let sortMode='all',current=null,log=[],view='home';
@@ -417,4 +417,4 @@ function example(){
  addRow(80,3);addRow(50,6);addRow(30,8);
  form.requestSubmit();
 }
-$('reset').onclick=()=>{if(window.confirm('Restore the three starting shelters and 100 blankets? This will erase your saved requests and donation history.'))example()};
+$('reset').onclick=()=>{if(window.confirm('Restore the three starting shelters and 100 blankets? This clears local requests and donations. AWS records stay unchanged.'))example()};

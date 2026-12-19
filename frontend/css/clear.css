@@ -242,3 +242,14 @@
 #coachAI{border-top:1px solid var(--line)}
 #coachReply{white-space:pre-line;margin-top:14px}
 @media print{#coach,#askPlan{display:none!important}}
+#sharedPlan #cloudReview{flex:1 1 100%;min-height:54px;border-radius:14px}
+#sharedPlan #cloudReview:enabled:hover{background:var(--blue)}
+#sharedPlan #cloudLoad,#sharedPlan #cloudHistory{flex:1 1 150px;font-size:.94rem}
+#sharedPlan:not([hidden])+#confirm:enabled{color:var(--blue);background:transparent;border:1px solid var(--field)}
+#sharedPlan:not([hidden])+#confirm:enabled:hover{background:var(--soft)}
+#cloudNotice:empty{display:none}
+#cloudBody #cloudCommit{width:100%;margin-top:14px}
+#coachAI{margin-top:1.25rem;padding-top:1.25rem}
+#coachReply{overflow-wrap:anywhere}
+#coachReply strong{display:block;margin-top:1.2rem}
+#coachSend:not([hidden]){margin:0.5rem 0}

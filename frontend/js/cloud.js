@@ -30,9 +30,9 @@ function reviewCloud(){
  const plan=current,items=cards(),rows=plan.rows;
  if(plan.confirmedId){cloudMessage.textContent="Already saved · "+plan.confirmedId;cloudBody.append(action("View history",()=>browseCloud("history")));return}
  const missing=rows.filter((r,i)=>!matchesRow(items[i].cloudRow,r)).length;
- cloudMessage.textContent=plan.s+' in stock · '+sum(plan.allocation)+' planned. '+(missing?'Save '+missing+' new or updated requests first. Earlier records stay in history.':'All requests are saved. Confirm to add this allocation to shared history.');
+ cloudMessage.textContent=plan.s+' in stock · '+sum(plan.allocation)+' planned. '+(missing?'Save '+missing+(missing===1?' request':' requests')+' first. Then confirm the allocation.':'All requests are saved. Confirm to add this allocation to shared history.');
  rows.forEach((r,i)=>cloudBody.append(el('div',r.name+' · '+r.temp+' °C · '+plan.allocation[i]+' of '+r.need+' planned · '+(matchesRow(items[i].cloudRow,r)?'Saved':'New'))));
- const commit=action(missing?'Save requests':'Confirm to history',async()=>{
+ const commit=action(missing?'Save requests':'Confirm & save plan',async()=>{
   if(cloudBusy||commit.disabled)return;
   if(current!==plan){reviewCloud();return}
   cloudBusy=true;commit.disabled=true;$('cloudClose').disabled=true;
@@ -55,19 +55,19 @@ function reviewCloud(){
    const {confirmation:x}=await sharedAPI('confirm',{stock:plan.s,request_ids});
    if(!hasText(x?.allocation_id)||x.stock!==plan.s||JSON.stringify(x.allocation)!==JSON.stringify(plan.allocation)||
      !Array.isArray(x.requests)||x.requests.length!==rows.length||!x.requests.every((r,i)=>r.request_id===request_ids[i]&&r.allocated===plan.allocation[i]))throw Error('The saved result differs from the preview.');
-   plan.confirmedId=x.allocation_id;
+   plan.confirmedId=x.allocation_id;$('status').textContent='Saved to AWS';$('cloudReview').textContent='View saved plan';
    const msg='Saved to history · '+x.allocation_id;
    $('cloudNotice').textContent=cloudMessage.textContent=msg;
    cloudBody.replaceChildren(action('View history',()=>browseCloud('history')));
   }catch(e){
-   cloudMessage.textContent=e.message+' Check '+(missing?'Saved requests':'Plan history')+' before retrying. A write may have succeeded.';
-   cloudBody.replaceChildren(action(missing?'Saved requests':'Plan history',()=>browseCloud(missing?'requests':'history')));
+   cloudMessage.textContent=e.message+' Check '+(missing?'Saved shelter requests':'Allocation history')+' before retrying. A write may have succeeded.';
+   cloudBody.replaceChildren(action(missing?'Saved shelter requests':'Allocation history',()=>browseCloud(missing?'requests':'history')));
   }finally{cloudBusy=false;$('cloudClose').disabled=false}
  });
  commit.id='cloudCommit';cloudBody.append(commit);
 }
 async function browseCloud(route){
- const historyMode=route==='history',token=cloudStart(historyMode?'Plan history':'Saved requests');
+ const historyMode=route==='history',token=cloudStart(historyMode?'Allocation history':'Saved shelter requests');
  cloudMessage.textContent='Loading…';
  try{
   const data=await sharedAPI(route);
@@ -97,7 +97,7 @@ async function browseCloud(route){
    if(!integer(rows.length,1,30)||['shelter_name','request_id','shelter_id'].some(k=>new Set(rows.map(r=>r[k].trim().toLowerCase())).size!==rows.length)){
     cloudMessage.textContent='Choose 1–30 distinct shelters, one request each.';cloudBox.scrollTop=0;return;
    }
-   if(!window.confirm('Replace local requests and clear practice delivery assignments?'))return;
+   if(!window.confirm('Replace local requests and clear simulated delivery assignments?'))return;
    entries.replaceChildren();serial=0;
    for(const r of rows){addRow(r.need,r.temp).value=r.shelter_name;cards().at(-1).cloudRow=r}
    cloudBox.close();changed();
@@ -105,7 +105,7 @@ async function browseCloud(route){
  }catch(e){if(token===cloudView)cloudMessage.textContent='Could not load records. '+e.message}
 }
 if(onStage){
- $('practiceLabel').textContent='AWS workspace · No deliveries sent';
+ $('practiceLabel').textContent='AWS workspace · Deliveries are simulated';
  $('sharedPlan').hidden=false;
  $('cloudReview').onclick=reviewCloud;
  $('cloudLoad').onclick=()=>browseCloud('requests');
